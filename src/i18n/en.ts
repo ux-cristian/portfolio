@@ -37,7 +37,6 @@ export const en: Dictionary = {
     lead: "I learn your operation, design it in Figma and leave it ready for development.",
     primaryCta: "Let's talk about your project",
     secondaryCta: "Services",
-    photoAlt: "Photo of Cristian Narváez",
   },
 
   story: {

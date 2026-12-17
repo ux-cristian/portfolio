@@ -36,7 +36,6 @@ export const es = {
     lead: "Entiendo tu operación, la diseño en Figma y la dejo lista para desarrollo.",
     primaryCta: "Hablemos de tu proyecto",
     secondaryCta: "Servicios",
-    photoAlt: "Foto de Cristian Narváez",
   },
 
   // Panel animado del hero: el proceso de trabajo contado en escenas

@@ -120,19 +120,11 @@ const summary = [
           {summary.map(({ title, content, featured }) => (
             <div
               data-reveal
-              class:list={[
-                "flex h-full flex-col gap-3 rounded-card p-6 md:p-8",
-                featured ? "bg-brand text-white" : "bg-surface",
-              ]}
+              class:list={["flex h-full flex-col gap-3 rounded-card bg-surface p-6 md:p-8", featured && "ring-1 ring-brand/40 ring-inset"]}
             >
-              <h2 class:list={["text-label", featured ? "text-white" : "text-subtle"]}>{title}</h2>
-              <RichText
-                content={content}
-                class:list={[
-                  "text-body-2 text-pretty",
-                  featured ? "text-white [&_a]:text-white [&_li]:marker:text-white/70 [&_strong]:text-white" : "text-muted",
-                ]}
-              />
+              <!-- La solución se distingue con un borde fino y su etiqueta en azul -->
+              <h2 class:list={["text-label", featured ? "text-brand-text" : "text-subtle"]}>{title}</h2>
+              <RichText content={content} class="text-body-2 text-pretty text-muted" />
             </div>
           ))}
         </div>
