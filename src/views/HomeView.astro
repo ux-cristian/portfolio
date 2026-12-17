@@ -1,7 +1,7 @@
 ---
 import Layout from "../templates/Layout.astro";
 import Section from "../templates/Section.astro";
-import TopoBlock from "../templates/TopoBlock.astro";
+import DotsBlock from "../templates/DotsBlock.astro";
 import Header from "../components/organisms/Header.astro";
 import Hero from "../components/organisms/Hero.astro";
 import Clients from "../components/organisms/Clients.astro";
@@ -28,13 +28,13 @@ const projects = await getProjects(lang);
   <Header lang={lang} />
   <main id="main" tabindex="-1" class="outline-none">
     <!-- Cuadrícula interactiva detrás del hero, los clientes y la frase -->
-    <TopoBlock>
+    <DotsBlock>
       <Hero lang={lang} />
       <Clients lang={lang} />
       <Section>
         <ScrollText text={t.statement} class="text-h1 max-w-headline text-balance text-fg" />
       </Section>
-    </TopoBlock>
+    </DotsBlock>
 
     <Section class="pt-0 md:pt-0">
       <div class="flex flex-col gap-12 md:gap-16">

@@ -4,8 +4,7 @@ import type { Dictionary } from "./es";
 export const en: Dictionary = {
   meta: {
     title: "Cristian Narváez — UX Designer and Systems Engineer",
-    description:
-      "I design clear apps and websites for processes that aren't: I learn how your operation works, design it in Figma and hand over user stories your team can build from.",
+    description: "I design clear apps and leave the requirements ready for your team to build.",
     locale: "en_US",
     imageAlt: "Profile photo of Cristian Narváez",
   },
@@ -35,8 +34,7 @@ export const en: Dictionary = {
     badge: "Available for freelance projects",
     title: "I design clear apps",
     words: ["for tangled processes.", "for paper-based operations.", "for the people who build them.", "for people in a hurry."],
-    lead:
-      "I learn how your operation works, design it in Figma and hand over the user stories so your team can build it without guessing.",
+    lead: "I learn your operation, design it in Figma and leave it ready for development.",
     primaryCta: "Let's talk about your project",
     secondaryCta: "Services",
     photoAlt: "Photo of Cristian Narváez",
@@ -80,8 +78,7 @@ export const en: Dictionary = {
     title: "I've designed alongside the teams at",
   },
 
-  statement:
-    "Your process, your design and your code should tell the same story. I learn how your operation works, turn it into clear screens and write it down so your team can build it without guessing.",
+  statement: "I learn your process, turn it into clear screens and write it down so your team can build it without guessing.",
 
   home: {
     servicesTitle: "Three ways to work with me.",
@@ -90,8 +87,7 @@ export const en: Dictionary = {
     projectsTitle: "Real processes, apps people use.",
     projectsLink: "All work",
     bioTitle: "Hi, I'm Cristian. Systems Engineer and UX designer.",
-    bioText:
-      "I've spent more than three years across UX design and functional analysis, in mobility, subsidies, AI and healthcare. You work with me directly, from the first conversation to the developer handoff.",
+    bioText: "3+ years across UX design and functional analysis. You work with me directly, from the first call to the handoff.",
     bioLink: "More about me",
   },
 
@@ -101,8 +97,7 @@ export const en: Dictionary = {
         id: "diseno",
         icon: "product",
         title: "I design your app or website.",
-        description:
-          "From an idea or a paper-based process to a validated prototype: I learn about your users and your operation, define the flows and design the interface screen by screen.",
+        description: "From an idea or a paper-based process to a validated prototype.",
         phases: [
           { name: "Discovery", duration: "1 week" },
           { name: "Flows and wireframes", duration: "1–2 weeks" },
@@ -115,8 +110,7 @@ export const en: Dictionary = {
         id: "requerimientos",
         icon: "handoff",
         title: "I sort out your requirements.",
-        description:
-          "Your team is ready to build, but nobody is sure what. I interview the people who run the process and turn it into user stories with acceptance criteria.",
+        description: "I turn your process into user stories your team can build.",
         phases: [
           { name: "Interviews", duration: "1 week" },
           { name: "User stories", duration: "1–3 weeks" },
@@ -128,8 +122,7 @@ export const en: Dictionary = {
         id: "revision",
         icon: "audit",
         title: "I review your app.",
-        description:
-          "I review your product against usability heuristics, prioritize what costs your users the most and redesign the most critical flows.",
+        description: "I find what costs your users the most and redesign those flows.",
         phases: [
           { name: "Heuristic review", duration: "1 week" },
           { name: "Prioritized report", duration: "At the end" },
@@ -145,66 +138,33 @@ export const en: Dictionary = {
   // ---------------------------------------------------------------- /services
   servicesPage: {
     title: "Services — Cristian Narváez",
-    description:
-      "App and website design, requirements as user stories and usability reviews. You work with me directly, from the first call to the handoff.",
+    description: "App design, requirements as user stories and usability reviews.",
     heading: "UX design and clear requirements, from idea to development.",
-    lead:
-      "Three ways to work with me. I learn how your operation works, design it and write it down for your team. You work with me directly, from the first call to the handoff.",
+    lead: "You work with me directly, from the first call to the handoff.",
     secondaryCta: "See my work",
     clientsTitle: "I've worked with",
-    painsTitle: "This is what I see when I review a process.",
-    painsLead: "The problem is rarely the screen: it's that everyone works from a different version of the process.",
+    painsTitle: "What usually goes wrong.",
+    painsLead: "It's rarely the screen: it's the process.",
     pains: [
       { cause: "The process lives on paper and in Excel", effect: "Nobody knows where each request stands" },
       { cause: "Every team explains the process its own way", effect: "Developers build what they understood, not what was needed" },
       { cause: "The app was designed from the office", effect: "In the field it's used standing up, in a hurry, one-handed" },
     ],
-    benefitsTitle: "Less rework, a process everyone understands.",
-    benefits: [
-      { title: "One process", text: "Business, design and development work from the same version." },
-      { title: "No-manual screens", text: "Interfaces you understand at a glance, in the field too." },
-      { title: "No-guess requirements", text: "User stories with criteria you can actually test." },
-      { title: "Less rework", text: "Validated before it's coded, not after it ships." },
-    ],
     caseTitle: "What it looks like in practice.",
-    caseProblem: "Problem",
-    caseSolution: "Solution",
     caseLink: "Read the full case",
     detailTitle: "What each service includes.",
     phasesLabel: "Phases",
     outcomesLabel: "You get",
-    processTitle: "Four phases, each with a clear outcome.",
-    processLead: "So you always know where your project stands.",
-    steps: [
-      {
-        title: "Discovery",
-        description:
-          "We talk about your business, your users and the problem. Then I send you a proposal with scope, timeline and budget.",
-      },
-      {
-        title: "Research & definition",
-        description: "I analyze your product, your users and your competitors so we can decide together what to solve first.",
-      },
-      {
-        title: "Design & iteration",
-        description: "Wireframes, interface and prototype. We review every stage and I refine based on your feedback and your users'.",
-      },
-      {
-        title: "Delivery & support",
-        description: "A well-organized Figma file, documentation and support for your development team during implementation.",
-      },
-    ],
     whyTitle: "A freelancer, not an agency.",
     why: [
-      { title: "You talk to the designer", text: "No middlemen or internal meetings, so decisions happen fast." },
-      { title: "An engineer who designs", text: "I understand the technical side, so I propose what your team can actually build." },
-      { title: "Documented for developers", text: "Every screen comes with its user story and acceptance criteria." },
-      { title: "Clear scope from day one", text: "Defined phases and timing, so you decide with all the information." },
+      { title: "You talk to the designer", text: "No middlemen: fast decisions." },
+      { title: "An engineer who designs", text: "I propose what your team can actually build." },
+      { title: "Ready for development", text: "Every screen with its user story." },
+      { title: "Clear scope", text: "Defined phases and timing from day one." },
     ],
-    fitEyebrow: "Is your team unsure what to build?",
+    fitEyebrow: "Sound familiar?",
     fitTitle: "Let's see if we're a good fit.",
-    fitLead:
-      "You tell me about your situation, we talk and, if we're aligned, I send you a proposal with scope, timeline and budget. Fully remote.",
+    fitLead: "Tell me about your situation and I'll send you a proposal with scope, timeline and budget.",
     fitPains: [
       "Your team doesn't know exactly what to build.",
       "Your operation still lives on paper or in Excel.",
@@ -215,10 +175,9 @@ export const en: Dictionary = {
   // ---------------------------------------------------------------- /projects
   projectsPage: {
     title: "Case studies — Cristian Narváez",
-    description:
-      "UX design case studies: role-based apps, design systems, redesigns and my own products, with the context, the decisions and what I learned.",
+    description: "UX design case studies: apps, design systems and redesigns.",
     heading: "Real processes, apps people use.",
-    lead: "Mobility, coffee, restaurants and AI data extraction: products where I turned tangled processes into clear screens.",
+    lead: "Tangled processes turned into clear screens.",
     listTitle: "Featured work",
   },
 
@@ -231,15 +190,13 @@ export const en: Dictionary = {
   // ---------------------------------------------------------------- /about
   about: {
     title: "About — Cristian Narváez",
-    description:
-      "Systems Engineer and UX designer with more than three years across design and functional analysis. Experience, skills and CV.",
+    description: "Systems Engineer and UX designer. Experience, skills and CV.",
     heading: "Hi, I'm Cristian. A Systems Engineer who designs.",
     paragraphs: [
-      "I'm a Systems Engineer from Universidad del Cauca with more than three years across UX design and functional analysis: mobility platforms, apps for distributing subsidies, AI data-extraction software and ERP data submissions in the health sector.",
-      "That mix is what sets me apart: I understand the business process, design it in Figma and write it down as user stories a developer can pick up without interpreting. With a partner, I designed and launched Tasty, our own app for restaurants.",
-      "I see myself as a lifelong learner: I read, listen to podcasts and talk to people with genuine curiosity. That's how I learned to play the guitar, and how I keep learning to design.",
+      "Systems Engineer from Universidad del Cauca, with 3+ years across UX design and functional analysis in mobility, subsidies, AI and healthcare.",
+      "I understand the process, design it in Figma and write it down as user stories a developer can pick up without interpreting.",
     ],
-    photoAlt: "Portrait of Cristian Narváez",
+    photoAlt: "Cristian Narváez smiling at a work desk",
     stats: [
       { value: "3+ years", label: "across UX design and functional analysis" },
       { value: "1 app", label: "of my own live on Google Play" },
@@ -268,30 +225,30 @@ export const en: Dictionary = {
     items: [
       {
         q: "What kind of clients do you work with?",
-        a: "Startups, small businesses and product teams that need to design something new or improve an existing product. I work remotely with teams in any country.",
+        a: "Startups, small businesses and product teams, remotely and from any country.",
       },
       {
         q: "How much does a project cost?",
-        a: "It depends on the scope. After a first conversation I send you a proposal with deliverables, timeline and budget, so you know exactly what you'll get.",
+        a: "It depends on the scope. After a first call I send you a proposal with deliverables, timeline and budget.",
       },
       {
         q: "What do I get at the end?",
-        a: "An organized Figma file with components and an interactive prototype, plus the user stories with acceptance criteria your team needs to build it. If the project includes research, you also get the findings and the prioritization.",
+        a: "A tidy Figma file with a prototype, plus user stories with acceptance criteria.",
       },
       {
         q: "Can you work with my development team?",
-        a: "Yes. As a Systems Engineer I adapt to your team's tech stack and support the implementation so the final product matches the design.",
+        a: "Yes. I adapt to their stack and support the implementation.",
       },
       {
         q: "Which tools do you use?",
-        a: "Figma for design, prototypes and design systems; FigJam and Notion for research, user stories and documentation; Hotjar to analyze real user behavior.",
+        a: "Figma, FigJam, Notion and Hotjar.",
       },
     ],
   },
 
   contact: {
     title: "Let's design an app your team understands and your users actually use.",
-    lead: "Tell me what you're working on and I'll get back to you with next steps.",
+    lead: "Tell me what you're working on.",
     book: "Book a call",
     email: "Email me",
     emailSubject: "UX project",
@@ -323,7 +280,7 @@ export const en: Dictionary = {
     others: "More work.",
     empty: "No process steps available for this project.",
     ctaTitle: "Want results like these for your product?",
-    ctaLead: "Tell me what you're building and let's see how I can help.",
+    ctaLead: "Tell me what you're building.",
   },
 
   notFound: {

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Layout from "../templates/Layout.astro";
 import Section from "../templates/Section.astro";
-import TopoBlock from "../templates/TopoBlock.astro";
+import DotsBlock from "../templates/DotsBlock.astro";
 import Header from "../components/organisms/Header.astro";
 import Clients from "../components/organisms/Clients.astro";
 import Faq from "../components/organisms/Faq.astro";
@@ -30,13 +30,12 @@ const ctaTarget = site.bookingUrl ? "_blank" : undefined;
 
 // Caso de ejemplo: el primero de la portada que tenga resultados medibles
 const featured = (await getProjects(lang)).find((project) => project.data.results?.some((r) => r.metric));
-const steps = p.steps.length;
 ---
 
 <Layout lang={lang} title={p.title} description={p.description}>
   <Header lang={lang} />
   <main id="main" tabindex="-1" class="outline-none">
-    <TopoBlock>
+    <DotsBlock>
       <!-- Cabecera -->
       <header class="gutter pt-20 pb-16 md:pt-36 md:pb-24">
         <div class="mx-auto flex max-w-page flex-col items-start gap-6 md:gap-7">
@@ -49,7 +48,7 @@ const steps = p.steps.length;
         </div>
       </header>
       <Clients lang={lang} title={p.clientsTitle} />
-    </TopoBlock>
+    </DotsBlock>
 
     <!-- El problema -->
     <Section>
@@ -72,22 +71,6 @@ const steps = p.steps.length;
       </div>
     </Section>
 
-    <!-- Lo que cambia -->
-    <Section class="pt-0 md:pt-0">
-      <div class="flex flex-col gap-12 md:gap-16">
-        <SectionHeading title={p.benefitsTitle} />
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {p.benefits.map(({ title, text }, i) => (
-            <li data-reveal style={`--reveal-delay: ${i * 80}ms`} class="flex flex-col gap-3 rounded-card bg-surface p-6 md:p-8">
-              <span class="font-mono text-caption text-subtle">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="text-h3 text-fg">{title}</h3>
-              <p class="text-body-2 text-pretty text-muted">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
-
     <!-- Un caso real -->
     {featured && (
       <Section class="pt-0 md:pt-0">
@@ -99,14 +82,7 @@ const steps = p.steps.length;
                 <p class="text-caption text-subtle">{featured.data.client}</p>
                 <h3 class="text-h2 text-balance text-fg">{featured.data.title}</h3>
               </div>
-              <div class="flex flex-col gap-2">
-                <p class="text-label text-subtle">{p.caseProblem}</p>
-                <RichText content={featured.data.challenge} class="text-body-2 text-pretty text-muted" />
-              </div>
-              <div class="flex flex-col gap-2">
-                <p class="text-label text-subtle">{p.caseSolution}</p>
-                <RichText content={featured.data.solution} class="text-body-2 text-pretty text-muted" />
-              </div>
+              <p class="text-body-1 text-pretty text-muted">{featured.data.description}</p>
               <ul class="flex flex-col">
                 {featured.data.results?.filter((r) => r.metric).map((result) => (
                   <li class="flex items-baseline gap-4 border-t border-line py-3">
@@ -166,7 +142,7 @@ const steps = p.steps.length;
                   <ul class="flex flex-col gap-2.5">
                     {service.outcomes.map((outcome) => (
                       <li class="flex items-start gap-3 text-body-2 text-fg">
-                        <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-royal-50 text-brand-text">
+                        <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-brand-text">
                           <Icon name="check" class="size-3.5" />
                         </span>
                         {outcome}
@@ -182,22 +158,6 @@ const steps = p.steps.length;
           <span class="font-medium text-fg">{t.services.extrasTitle}:</span>
           {t.services.extras.map((extra) => <Tag>{extra}</Tag>)}
         </p>
-      </div>
-    </Section>
-
-    <!-- Fases -->
-    <Section class="pt-0 md:pt-0">
-      <div class="flex flex-col gap-12 md:gap-16">
-        <SectionHeading title={p.processTitle} lead={p.processLead} />
-        <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {p.steps.map((step, i) => (
-            <li data-reveal style={`--reveal-delay: ${i * 80}ms`} class="flex flex-col gap-4 rounded-card bg-surface p-6 md:p-8">
-              <span class="font-mono text-caption text-subtle">{String(i + 1).padStart(2, "0")} / {String(steps).padStart(2, "0")}</span>
-              <h3 class="text-h3 text-fg">{step.title}</h3>
-              <p class="text-body-2 text-pretty text-muted">{step.description}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </Section>
 

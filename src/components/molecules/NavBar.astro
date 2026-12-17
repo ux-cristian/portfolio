@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Button from "../atoms/Button.astro";
-import avatar from "../../assets/cristian_photo.jpg";
+import avatar from "../../assets/cristian_avatar.webp";
 import { localizePath, stripLang, useTranslations, type Lang } from "../../i18n";
 import { site } from "../../config/site";
 
@@ -86,7 +86,7 @@ const itemClass =
 
   <span aria-hidden="true" class="mx-1 h-6 w-px bg-line"></span>
 
-  <Button href={ctaHref} size="compact" target={site.bookingUrl ? "_blank" : undefined}>{t.nav.cta}</Button>
+  <Button href={ctaHref} variant="brand" size="compact" target={site.bookingUrl ? "_blank" : undefined}>{t.nav.cta}</Button>
 
   <!-- Panel del menú móvil: se abre hacia arriba -->
   <div

@@ -19,7 +19,7 @@ const { title, company, url, period, description, newTabLabel } = Astro.props;
     <h4 class="text-h3 text-fg">
       {title} ·
       {url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-brand-text underline decoration-royal-200 decoration-1 underline-offset-5 hover:decoration-current">
+        <a href={url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-brand-text underline decoration-cobalt-200 decoration-1 underline-offset-5 hover:decoration-current">
           {company}<Icon name="arrow-up-right" class="size-4" /><span class="sr-only">{newTabLabel}</span>
         </a>
       ) : (

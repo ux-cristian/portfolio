@@ -2,7 +2,7 @@
 // los listeners globales se registran una sola vez y lo que depende del DOM de cada
 // página se monta en "astro:page-load" y se desmonta en "astro:before-swap".
 import { initReveal, initRotator, initScrollEffects } from "./motion";
-import { initTopo } from "./topo";
+import { initDots } from "./dots";
 import { initHeroStory } from "./hero-story";
 
 // --- Menú móvil (panel que se abre sobre la navegación inferior) ---------------
@@ -72,7 +72,7 @@ document.addEventListener("astro:page-load", () => {
     initReveal(),
     initRotator(),
     initScrollEffects(),
-    ...Array.from(document.querySelectorAll<HTMLElement>("[data-topo]"), initTopo),
+    ...Array.from(document.querySelectorAll<HTMLElement>("[data-dots]"), initDots),
     ...Array.from(document.querySelectorAll<HTMLElement>("[data-story]"), initHeroStory),
   ];
 });
