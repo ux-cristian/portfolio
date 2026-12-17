@@ -18,7 +18,7 @@ const RIPPLE_PUSH = 9;
 
 function rgb(color: string) {
   const hex = color.replace("#", "");
-  if (hex.length !== 6) return [24, 83, 220];
+  if (hex.length !== 6) return [1, 118, 212];
   const n = parseInt(hex, 16);
   return [n >> 16, (n >> 8) & 255, n & 255];
 }
@@ -31,7 +31,7 @@ export function initDots(root: HTMLElement): () => void {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const css = getComputedStyle(document.documentElement);
-  const [br, bg, bb] = rgb(css.getPropertyValue("--color-brand").trim() || "#1853dc");
+  const [br, bg, bb] = rgb(css.getPropertyValue("--color-brand").trim() || "#0176d4");
 
   let width = 0;
   let height = 0;

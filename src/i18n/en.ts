@@ -6,7 +6,7 @@ export const en: Dictionary = {
     title: "Cristian Narváez — UX Designer and Systems Engineer",
     description: "I design clear apps and leave the requirements ready for your team to build.",
     locale: "en_US",
-    imageAlt: "Profile photo of Cristian Narváez",
+    imageAlt: "Cristian Narváez smiling at a work desk",
   },
 
   a11y: {

@@ -9,17 +9,17 @@
     --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
     /* Azul de marca */
-    --color-cobalt-50: #eef3fd;
-    --color-cobalt-100: #dce6fb;
-    --color-cobalt-200: #c0d2f7;
-    --color-cobalt-300: #95b4f1;
-    --color-cobalt-400: #6690e8;
-    --color-cobalt-500: #3d6fe2;
-    --color-cobalt-600: #1853dc;
-    --color-cobalt-700: #1443b8;
-    --color-cobalt-800: #153a93;
-    --color-cobalt-900: #163374;
-    --color-cobalt-950: #111f45;
+    --color-blue-50: #ecf6fd;
+    --color-blue-100: #d9ecfc;
+    --color-blue-200: #b4daf9;
+    --color-blue-300: #7bbef4;
+    --color-blue-400: #349ef4;
+    --color-blue-500: #0284ed;
+    --color-blue-600: #0176d4;
+    --color-blue-700: #0262b1;
+    --color-blue-800: #044e8b;
+    --color-blue-900: #063d6b;
+    --color-blue-950: #03243f;
 
     /* Semánticos */
     --color-bg: #ffffff;
@@ -29,9 +29,9 @@
     --color-line: #e5e5e5; /* bordes */
     --color-surface: #f5f5f5; /* tarjetas neutras */
     --color-surface-hover: #e5e5e5;
-    --color-brand: var(--color-cobalt-600);
-    --color-brand-hover: var(--color-cobalt-800);
-    --color-brand-text: var(--color-cobalt-700);
+    --color-brand: var(--color-blue-600);
+    --color-brand-hover: var(--color-blue-800);
+    --color-brand-text: var(--color-blue-700);
     --color-inverse-subtle: #d4d4d4; /* texto secundario sobre fondo oscuro */
 
     /* Radios */
@@ -356,7 +356,7 @@ html {
     .rich-text a {
         color: var(--color-brand-text);
         text-decoration: underline;
-        text-decoration-color: var(--color-cobalt-200);
+        text-decoration-color: var(--color-blue-200);
         text-underline-offset: 5px;
         text-decoration-thickness: 1px;
     }

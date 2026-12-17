@@ -20,7 +20,7 @@ const t = useTranslations(lang);
 const {
   title = t.meta.title,
   description = t.meta.description,
-  image = "/profilePhoto.webp",
+  image = "/og-cristian.jpg",
   imageAlt = t.meta.imageAlt,
   type = "website",
   noindex = false,
@@ -90,7 +90,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
       "@type": "Person",
       name: siteConfig.name,
       url: site.toString(),
-      image: new URL("/profilePhoto.webp", site).toString(),
+      image: new URL("/og-cristian.jpg", site).toString(),
       jobTitle: lang === "es" ? "Diseñador UX" : "UX Designer",
       sameAs: [siteConfig.linkedin, siteConfig.behance, siteConfig.github],
     })} />

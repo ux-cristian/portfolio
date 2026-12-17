@@ -4,7 +4,7 @@ export const es = {
     title: "Cristian Narváez — Diseñador UX e Ingeniero de Sistemas",
     description: "Diseño apps claras y dejo los requerimientos listos para que tu equipo las construya.",
     locale: "es_CO",
-    imageAlt: "Foto de perfil de Cristian Narváez",
+    imageAlt: "Cristian Narváez sonriendo frente a su escritorio de trabajo",
   },
 
   a11y: {
