@@ -39,27 +39,21 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="light">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/webp" href="/meta_icon.webp" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <!-- Tema guardado (claro por defecto), aplicado antes de pintar para evitar parpadeos -->
+    <!-- Marca que hay JavaScript antes de pintar: solo entonces se ocultan los elementos
+         que aparecen con animación (ver global.css). Se repite tras cada cambio de página. -->
     <script is:inline>
-      (function () {
-        function apply() {
-          var theme = "light";
-          try {
-            theme = localStorage.getItem("theme") || "light";
-          } catch (e) {}
-          document.documentElement.dataset.theme = theme;
-        }
-        apply();
-        document.addEventListener("astro:after-swap", apply);
-      })();
+      document.documentElement.classList.add("js");
+      document.addEventListener("astro:after-swap", function () {
+        document.documentElement.classList.add("js");
+      });
     </script>
 
     <title>{title}</title>
@@ -72,7 +66,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Inter:wght@400..600&display=swap"
     />
 
     <meta property="og:type" content={type} />
@@ -103,35 +97,15 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
 
     <script src="/hotjar.js" async></script>
   </head>
-  <body class="min-h-dvh font-sans text-fg antialiased">
-    <div class="scene" aria-hidden="true" transition:persist="scene">
-      <div class="scene__orb scene__orb--1"></div>
-      <div class="scene__orb scene__orb--2"></div>
-      <div class="scene__orb scene__orb--3"></div>
-      <div class="scene__texture"></div>
-    </div>
-
+  <body class="min-h-dvh bg-bg font-sans text-fg antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-royal-600 focus:px-6 focus:py-3 focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-control focus:bg-fg focus:px-5 focus:py-3 focus:font-medium focus:text-white"
     >
       {t.a11y.skip}
     </a>
 
     <slot />
-
-    <button
-      id="back-to-top"
-      type="button"
-      aria-label={t.a11y.backToTop}
-      title={t.a11y.backToTop}
-      class="glass-strong fixed right-5 bottom-5 z-50 flex size-12 items-center justify-center rounded-full text-fg"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 19V6" />
-        <path d="M5 12l7-7 7 7" />
-      </svg>
-    </button>
 
     <script>
       import "../scripts/app.ts";

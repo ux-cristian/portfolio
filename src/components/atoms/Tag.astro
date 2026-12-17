@@ -1,16 +1,16 @@
 ---
 interface Props {
-  variant?: "glass" | "accent";
+  variant?: "neutral" | "brand";
   class?: string;
 }
 
-const { variant = "glass", class: className } = Astro.props;
+const { variant = "neutral", class: className } = Astro.props;
 ---
 
 <span
   class:list={[
-    "inline-flex h-fit w-fit items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide",
-    variant === "glass" ? "glass text-muted" : "bg-royal-500/15 text-accent ring-1 ring-royal-400/30",
+    "inline-flex h-fit w-fit items-center rounded-full px-3 py-1 text-caption font-medium",
+    variant === "neutral" ? "border border-line bg-white text-muted" : "bg-royal-50 text-brand-text",
     className,
   ]}
 >

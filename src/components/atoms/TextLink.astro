@@ -1,0 +1,24 @@
+---
+// Enlace de texto subrayado, para acciones secundarias ("Ver todos", "Descargar CV"…)
+interface Props {
+  href: string;
+  target?: "_blank" | "_self";
+  download?: boolean;
+  class?: string;
+}
+
+const { href, target, download = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+  download={download ? "" : undefined}
+  class:list={[
+    "group inline-flex items-center gap-2 text-body-2 font-medium text-fg underline decoration-line decoration-1 underline-offset-6 transition-colors hover:text-brand-text hover:decoration-brand-text",
+    className,
+  ]}
+>
+  <slot />
+</a>

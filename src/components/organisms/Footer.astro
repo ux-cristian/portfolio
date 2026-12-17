@@ -1,39 +1,103 @@
 ---
-import Container from "../../templates/Container.astro";
-import IconButton from "../atoms/IconButton.astro";
-import Logo from "../atoms/Logo.astro";
-import BehanceIcon from "../../assets/behance.svg";
+import Button from "../atoms/Button.astro";
+import Icon from "../atoms/Icon.astro";
 import LinkedinIcon from "../../assets/linkedin.svg";
-import EmailIcon from "../../assets/email.svg";
+import BehanceIcon from "../../assets/behance.svg";
 import { site } from "../../config/site";
-import { localizePath, useTranslations, type Lang } from "../../i18n";
+import { localizePath, stripLang, useTranslations, type Lang } from "../../i18n";
 
 interface Props {
   lang: Lang;
+  /** Titular y entradilla del bloque de contacto. Por defecto, los generales. */
+  title?: string;
+  lead?: string;
 }
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const home = localizePath("/", lang);
-const iconClass = "size-5 fill-current";
+const { title = t.contact.title, lead = t.contact.lead } = Astro.props;
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t.contact.emailSubject)}`;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+
+const pages = [
+  { href: localizePath("/", lang), label: t.footer.home },
+  { href: localizePath("/services/", lang), label: t.nav.services },
+  { href: localizePath("/projects/", lang), label: t.nav.projects },
+  { href: localizePath("/about/", lang), label: t.nav.about },
+];
+
+const linkClass = "text-inverse-subtle transition-colors hover:text-white";
+const socialClass = "size-6 fill-current";
 ---
 
-<footer class="border-t border-line py-12">
-  <Container class="flex flex-col items-center gap-8 md:flex-row md:justify-between">
-    <div class="flex flex-col items-center gap-3 md:items-start">
-      <a href={home} aria-label={t.a11y.home} class="text-fg">
-        <Logo />
-      </a>
-      <p class="text-sm text-subtle">{t.footer.tagline}</p>
-    </div>
+<footer id="contact" class="bg-fg text-white">
+  <div class="gutter">
+    <div class="mx-auto max-w-page pt-28 pb-32 md:pt-40 md:pb-36">
+      <h2 class="text-display max-w-headline text-balance">{title}</h2>
+      <p class="text-lead mt-6 max-w-measure text-pretty text-inverse-subtle">{lead}</p>
 
-    <div class="flex gap-3">
-      <IconButton href={site.linkedin} target="_blank" label="LinkedIn"><LinkedinIcon class={iconClass} aria-hidden="true" /></IconButton>
-      <IconButton href={site.behance} target="_blank" label="Behance"><BehanceIcon class={iconClass} aria-hidden="true" /></IconButton>
-      <IconButton href={`mailto:${site.email}`} label={site.email}><EmailIcon class={iconClass} aria-hidden="true" /></IconButton>
+      <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <Button href={site.bookingUrl || mailto} target={site.bookingUrl ? "_blank" : undefined} variant="inverse" size="xl">
+          {site.bookingUrl ? t.contact.book : t.contact.email}
+          <Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+        </Button>
+        <p class="text-body-2 text-inverse-subtle">
+          {t.contact.or}{" "}
+          <a href={mailto} class="font-medium text-white underline decoration-white/30 underline-offset-5 hover:decoration-white">{site.email}</a>
+        </p>
+      </div>
+
+      <div class="mt-28 grid gap-10 border-t border-white/30 pt-10 sm:grid-cols-3">
+        <ul class="flex flex-col gap-2 text-body-2">
+          {pages.map(({ href, label }) => <li><a href={href} class={linkClass}>{label}</a></li>)}
+        </ul>
+        <ul class="flex flex-col gap-2 text-body-2">
+          <li><a href={site.cv} download class={linkClass}>{t.about.cv}</a></li>
+          <li><a href={mailto} class={linkClass}>{t.contact.email}</a></li>
+          <li>
+            <a href={localizePath(stripLang(Astro.url.pathname), otherLang)} hreflang={otherLang} lang={otherLang} class={linkClass}>
+              {t.nav.switchLang}
+            </a>
+          </li>
+        </ul>
+        <div class="flex flex-col gap-5 sm:items-end">
+          <p class="text-body-2 whitespace-pre-line text-inverse-subtle sm:text-right">{t.footer.tagline}</p>
+          <!-- Redes, con su nombre en un tooltip -->
+          <ul class="flex items-center gap-3">
+            {[
+              { href: site.linkedin, label: "LinkedIn", icon: "linkedin" },
+              { href: site.behance, label: "Behance", icon: "behance" },
+              { href: site.github, label: "GitHub", icon: "github" },
+            ].map(({ href, label, icon }) => (
+              <li class="relative">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} ${t.a11y.newTab}`}
+                  class="peer block text-white transition-transform duration-200 hover:scale-115 focus-visible:scale-115"
+                >
+                  {icon === "linkedin" && <LinkedinIcon class={socialClass} aria-hidden="true" />}
+                  {icon === "behance" && <BehanceIcon class={socialClass} aria-hidden="true" />}
+                  {icon === "github" && (
+                    <svg class={socialClass} viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3.985.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
+                  )}
+                </a>
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 -translate-y-1 rounded-inner bg-white px-2 py-1 text-caption font-medium whitespace-nowrap text-fg opacity-0 transition duration-200 peer-hover:translate-y-0 peer-hover:opacity-100 peer-hover:delay-300 peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100"
+                >
+                  {label}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p class="mt-16 text-caption text-inverse-subtle">© {new Date().getFullYear()} {t.footer.credit}</p>
     </div>
-  </Container>
-  <Container>
-    <p class="mt-8 text-center text-xs text-subtle md:text-left">© {new Date().getFullYear()} Cristian Narváez</p>
-  </Container>
+  </div>
 </footer>

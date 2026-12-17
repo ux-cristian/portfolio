@@ -1,28 +1,33 @@
 ---
-import Tag from "../atoms/Tag.astro";
+// Título de sección: h2 grande que aparece palabra a palabra y, si se pasa por el
+// slot "action", un enlace secundario a la derecha.
+import RevealWords from "../atoms/RevealWords.astro";
 
 interface Props {
-  eyebrow?: string;
+  title: string;
+  id?: string;
   lead?: string;
   align?: "left" | "center";
   as?: "h1" | "h2";
+  size?: "hero" | "h1" | "h2";
   class?: string;
 }
 
-const { eyebrow, lead, align = "left", as: Heading = "h2", class: className } = Astro.props;
+const { title, id, lead, align = "left", as = "h2", size = "h2", class: className } = Astro.props;
+const hasAction = Astro.slots.has("action");
+const sizes = { hero: "text-hero", h1: "text-h1", h2: "text-h2" };
 ---
 
 <div
-  data-reveal
   class:list={[
-    "flex max-w-3xl flex-col gap-4",
-    align === "center" ? "mx-auto items-center text-center" : "items-start",
+    "flex flex-col gap-6",
+    align === "center" ? "items-center text-center" : "items-start md:flex-row md:items-end md:justify-between",
     className,
   ]}
 >
-  {eyebrow && <Tag variant="accent">{eyebrow}</Tag>}
-  <Heading class="text-3xl font-bold tracking-tight text-balance md:text-5xl md:leading-[1.08]">
-    <slot />
-  </Heading>
-  {lead && <p class="text-lg text-pretty text-muted md:text-xl">{lead}</p>}
+  <div class:list={["flex flex-col gap-4", size === "h2" ? "max-w-heading" : "max-w-headline", align === "center" && "items-center"]}>
+    <RevealWords as={as} id={id} text={title} class:list={["text-balance text-fg", sizes[size]]} />
+    {lead && <p data-reveal style="--reveal-delay: 120ms" class="text-lead max-w-measure text-pretty text-muted">{lead}</p>}
+  </div>
+  {hasAction && <div data-reveal class="shrink-0"><slot name="action" /></div>}
 </div>

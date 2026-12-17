@@ -1,28 +1,11 @@
-// Interacción del sitio. Con <ClientRouter /> las páginas se cambian sin recargar,
-// así que los listeners globales se registran una sola vez y lo que depende del
-// DOM de cada página se inicializa en "astro:page-load".
+// Interacción del sitio. Con <ClientRouter /> las páginas se cambian sin recargar:
+// los listeners globales se registran una sola vez y lo que depende del DOM de cada
+// página se monta en "astro:page-load" y se desmonta en "astro:before-swap".
+import { initReveal, initRotator, initScrollEffects } from "./motion";
+import { initTopo } from "./topo";
+import { initHeroStory } from "./hero-story";
 
-// --- Tema -------------------------------------------------------------------
-function toggleTheme() {
-  const root = document.documentElement;
-  const next = root.dataset.theme === "light" ? "dark" : "light";
-  const apply = () => {
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  };
-
-  // Transición suave entre temas donde el navegador la soporta
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("startViewTransition" in document && !reduceMotion) {
-    document.startViewTransition(apply);
-  } else {
-    apply();
-  }
-}
-
-// --- Menú móvil ---------------------------------------------------------------
+// --- Menú móvil (panel que se abre sobre la navegación inferior) ---------------
 function setMenuOpen(open: boolean) {
   const nav = document.getElementById("main-nav");
   const toggle = document.getElementById("menu-toggle");
@@ -37,23 +20,13 @@ const isMenuOpen = () => document.getElementById("main-nav")?.hasAttribute("data
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
 
-  if (target.closest("[data-theme-toggle]")) {
-    toggleTheme();
-    return;
-  }
-
   if (target.closest("#menu-toggle")) {
     setMenuOpen(!isMenuOpen());
     return;
   }
 
-  if (target.closest("#back-to-top")) {
-    window.scrollTo({ top: 0 });
-    return;
-  }
-
   // Cerrar el menú al elegir una opción o al hacer clic fuera
-  if (isMenuOpen() && (target.closest("#main-menu a") || !target.closest("#main-nav"))) {
+  if (isMenuOpen() && (target.closest("#mobile-menu a") || !target.closest("#main-nav"))) {
     setMenuOpen(false);
   }
 });
@@ -65,45 +38,46 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// --- Scroll: header, volver arriba, barra de lectura ---------------------------
-let lastScroll = 0;
+// --- Barra de lectura de los casos de estudio ----------------------------------
 let ticking = false;
 
-function onScroll() {
-  const current = window.scrollY;
-  const header = document.getElementById("site-header");
-
-  if (header) {
-    header.classList.toggle("header-hidden", !isMenuOpen() && current > lastScroll && current > 120);
-    header.toggleAttribute("data-scrolled", current > 16);
-  }
-
-  document.getElementById("back-to-top")?.classList.toggle("show", current > 600);
-
-  const progress = document.getElementById("reading-progress");
-  if (progress) {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(current / max, 1) : 0})`;
-  }
-
-  lastScroll = Math.max(0, current);
+function updateProgress() {
   ticking = false;
+  const progress = document.getElementById("reading-progress");
+  if (!progress) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
 }
 
 window.addEventListener(
   "scroll",
   () => {
     if (!ticking) {
-      requestAnimationFrame(onScroll);
+      requestAnimationFrame(updateProgress);
       ticking = true;
     }
   },
   { passive: true },
 );
 
-// --- Cada página ---------------------------------------------------------------
+// --- Montaje por página ------------------------------------------------------------
+let cleanups: (() => void)[] = [];
+
 document.addEventListener("astro:page-load", () => {
+  document.documentElement.classList.add("js");
   setMenuOpen(false);
-  lastScroll = window.scrollY;
-  onScroll();
+  updateProgress();
+
+  cleanups = [
+    initReveal(),
+    initRotator(),
+    initScrollEffects(),
+    ...Array.from(document.querySelectorAll<HTMLElement>("[data-topo]"), initTopo),
+    ...Array.from(document.querySelectorAll<HTMLElement>("[data-story]"), initHeroStory),
+  ];
+});
+
+document.addEventListener("astro:before-swap", () => {
+  cleanups.forEach((cleanup) => cleanup());
+  cleanups = [];
 });

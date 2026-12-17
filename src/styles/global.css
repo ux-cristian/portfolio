@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
-/* El tema se controla con data-theme en <html> ("light" por defecto) */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* ------------------------------------------------------------------ */
-/* Tokens primitivos                                                   */
+/* Tokens                                                              */
+/* Sistema sobrio: fondo blanco, neutros, bordes finos y un solo acento */
 /* ------------------------------------------------------------------ */
 @theme {
-    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-    /* Azul rey */
+    /* Azul de marca */
     --color-royal-50: #eef3ff;
     --color-royal-100: #dbe5ff;
     --color-royal-200: #bfd0ff;
@@ -22,280 +21,276 @@
     --color-royal-900: #1f2c84;
     --color-royal-950: #0b1240;
 
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+    /* Semánticos */
+    --color-bg: #ffffff;
+    --color-fg: #262626; /* texto y superficies fuertes */
+    --color-muted: #525252; /* texto secundario */
+    --color-subtle: #737373; /* etiquetas */
+    --color-line: #e5e5e5; /* bordes */
+    --color-surface: #f5f5f5; /* tarjetas neutras */
+    --color-surface-hover: #e5e5e5;
+    --color-brand: var(--color-royal-600);
+    --color-brand-hover: var(--color-royal-800);
+    --color-brand-text: var(--color-royal-700);
+    --color-inverse-subtle: #d4d4d4; /* texto secundario sobre fondo oscuro */
 
-/* Tokens semánticos: cambian con el tema y se usan como bg-surface, text-fg… */
-@theme inline {
-    --color-bg: var(--bg);
-    --color-fg: var(--fg);
-    --color-muted: var(--muted);
-    --color-subtle: var(--subtle);
-    --color-accent: var(--accent);
-    --color-accent-strong: var(--accent-strong);
-    --color-line: var(--line);
-    --color-surface: var(--surface);
+    /* Radios */
+    --radius-inner: 0.375rem;
+    --radius-control: 0.75rem;
+    --radius-media: 1.25rem;
+    --radius-panel: 1.375rem;
+    --radius-card: 1.5rem;
+    --radius-media-lg: 1.75rem;
+    --radius-card-lg: 2rem;
+
+    /* Sombras */
+    --shadow-nav: 0 10px 20px -8px rgb(0 0 0 / 0.12);
+    --shadow-panel: 0 30px 80px 0 rgb(31 44 132 / 0.12);
+    --shadow-photo: 0 20px 50px 0 rgb(0 0 0 / 0.15);
+
+    /* Anchos */
+    --container-narrow: 30rem;
+    --container-measure: 38.75rem;
+    --container-heading: 42.5rem;
+    --container-article: 47.5rem;
+    --container-headline: 62.5rem;
+    --container-page: 69rem;
+    --container-wide: 75rem;
+
+    --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ------------------------------------------------------------------ */
-/* Temas                                                               */
+/* Tipografía: títulos en Hanken Grotesk, texto en Inter               */
 /* ------------------------------------------------------------------ */
-:root,
-[data-theme="light"] {
-    color-scheme: light;
-    /* Claro por defecto: fondo casi blanco, texto casi negro y un solo acento azul */
-    --bg: #f7f8fc;
-    --fg: #0c0f1d;
-    --muted: #3f4560;
-    --subtle: #5f6684;
-    --accent: #2741ea;
-    --accent-strong: #1f31d0;
-    --line: rgb(12 15 29 / 0.1);
-    --surface: #ffffff;
-
-    /* En claro las tarjetas son planas: superficie sólida, borde fino, sin desenfoque */
-    --glass-bg: var(--surface);
-    --glass-bg-strong: linear-gradient(135deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.78));
-    --glass-border: rgb(12 15 29 / 0.08);
-    --glass-highlight: rgb(255 255 255 / 0);
-    --glass-shadow: 0 1px 2px rgb(12 15 29 / 0.04), 0 8px 24px -16px rgb(12 15 29 / 0.18);
-    --glass-blur: 0px;
-    --headline-end: var(--fg);
-
-    --scene-1: rgb(61 95 245 / 0.12);
-    --scene-2: rgb(56 189 248 / 0.08);
-    --scene-3: rgb(147 176 255 / 0.14);
-    --scene-texture: 0.35;
+@utility text-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.8636rem + 4.5455vw, 5rem);
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.04em;
 }
 
-[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #040823;
-    --fg: #f1f4ff;
-    --muted: #b6c0e8;
-    --subtle: #8f9acb;
-    --accent: #93b0ff;
-    --accent-strong: #bfd0ff;
-    --line: rgb(255 255 255 / 0.1);
-    --surface: #0b1240;
-
-    --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
-    --glass-bg-strong: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
-    --glass-border: rgb(255 255 255 / 0.12);
-    --glass-highlight: rgb(255 255 255 / 0.22);
-    --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 24px 60px -20px rgb(0 0 0 / 0.6);
-    --glass-blur: 20px;
-    --headline-end: var(--accent);
-
-    --scene-1: rgb(39 65 234 / 0.55);
-    --scene-2: rgb(56 189 248 / 0.18);
-    --scene-3: rgb(31 49 208 / 0.45);
-    --scene-texture: 0.06;
+@utility text-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.5909rem + 3.6364vw, 4.5rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
 }
 
+@utility text-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.6818rem + 2.2727vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+@utility text-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.4091rem + 1.3636vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+@utility text-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 1.1205rem + 0.3182vw, 1.375rem);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+@utility text-lead {
+    font-size: clamp(1rem, 0.9432rem + 0.2273vw, 1.125rem);
+    line-height: 1.55;
+}
+
+@utility text-body-1 {
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+
+@utility text-body-2 {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+@utility text-label {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@utility text-caption {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+/* Márgenes laterales de página */
+@utility gutter {
+    padding-inline: 1.25rem;
+
+    @media (width >= 48rem) {
+        padding-inline: 3rem;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 html {
-    background: var(--bg);
-    color: var(--fg);
+    background: var(--color-bg);
+    color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
-    scroll-padding-top: 6rem;
-}
-
-/* Sin fondo propio en body: así se ve la capa .scene (z-index -1) */
-body {
-    color: var(--fg);
+    scroll-padding-top: 2rem;
 }
 
 ::selection {
-    background: var(--color-royal-500);
+    background: var(--color-brand);
     color: #fff;
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-brand-text);
     outline-offset: 3px;
 }
 
 /* ------------------------------------------------------------------ */
-/* Liquid glass                                                        */
-/* ------------------------------------------------------------------ */
-@utility glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
-    backdrop-filter: blur(var(--glass-blur)) saturate(170%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
-}
-
-@utility glass-strong {
-    background: var(--glass-bg-strong);
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-}
-
-/* Titulares: sólidos en claro, con degradado hacia el acento en oscuro */
-@utility text-gradient {
-    background: linear-gradient(120deg, var(--fg) 30%, var(--headline-end) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-/* Quien prefiere menos transparencia recibe superficies sólidas */
-@media (prefers-reduced-transparency: reduce) {
-    :root,
-    [data-theme="light"],
-    [data-theme="dark"] {
-        --glass-bg: var(--surface);
-        --glass-bg-strong: var(--surface);
-    }
-}
-
-/* ------------------------------------------------------------------ */
-/* Fondo animado                                                       */
-/* ------------------------------------------------------------------ */
-.scene {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: var(--bg);
-}
-
-.scene__orb {
-    position: absolute;
-    border-radius: 9999px;
-    will-change: transform;
-}
-
-.scene__orb--1 {
-    width: 70vmax;
-    height: 70vmax;
-    top: -30vmax;
-    left: -20vmax;
-    background: radial-gradient(closest-side, var(--scene-1), transparent);
-    animation: drift-1 28s ease-in-out infinite alternate;
-}
-
-.scene__orb--2 {
-    width: 55vmax;
-    height: 55vmax;
-    top: -10vmax;
-    right: -25vmax;
-    background: radial-gradient(closest-side, var(--scene-2), transparent);
-    animation: drift-2 34s ease-in-out infinite alternate;
-}
-
-.scene__orb--3 {
-    width: 80vmax;
-    height: 80vmax;
-    bottom: -50vmax;
-    left: 10vmax;
-    background: radial-gradient(closest-side, var(--scene-3), transparent);
-    animation: drift-3 40s ease-in-out infinite alternate;
-}
-
-/* Curvas de nivel: textura de identidad */
-.scene__texture {
-    position: absolute;
-    inset: 0;
-    background-image: url("../assets/vectors/level_curves.svg");
-    background-size: 1400px auto;
-    background-position: center top;
-    opacity: var(--scene-texture);
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-}
-
-@keyframes drift-1 {
-    to { transform: translate3d(12vmax, 8vmax, 0) scale(1.1); }
-}
-
-@keyframes drift-2 {
-    to { transform: translate3d(-10vmax, 14vmax, 0) scale(0.9); }
-}
-
-@keyframes drift-3 {
-    to { transform: translate3d(-8vmax, -10vmax, 0) scale(1.15); }
-}
-
-/* ------------------------------------------------------------------ */
 /* Movimiento                                                          */
+/* Los estados ocultos solo existen con JavaScript (.js en <html>) y   */
+/* sin "reducir movimiento": así el contenido nunca queda invisible.    */
+/* La lógica está en src/scripts/motion.ts                              */
 /* ------------------------------------------------------------------ */
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translate3d(0, 28px, 0);
+        transform: translate3d(0, 24px, 0);
     }
 }
 
+@keyframes rise-panel {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0) rotate(1.5deg);
+    }
+}
+
+@keyframes nav-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 80px, 0);
+    }
+}
+
+/* Palabra que rota en el titular: todas ocupan la misma celda, así el alto no salta */
+.rotator {
+    display: grid;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+
+.rotator > span {
+    grid-area: 1 / 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    /* Entrada al cargar (hero). --reveal-delay escalona los elementos */
+    /* Entrada al cargar. --reveal-delay escalona los elementos */
     [data-animate] {
-        animation: rise 0.9s var(--ease-out-expo) both;
-        animation-delay: var(--reveal-delay, 0ms);
+        animation: rise 0.7s var(--ease-standard) var(--reveal-delay, 0ms) both;
     }
 
-    /* Aparición ligada al scroll, solo con CSS. Donde el navegador no lo
-       soporta el contenido simplemente se muestra, nunca queda oculto. */
-    @supports (animation-timeline: view()) {
-        [data-reveal] {
-            animation: rise linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 40%;
-        }
+    [data-animate="panel"] {
+        animation-name: rise-panel;
+    }
+
+    #site-nav {
+        animation: nav-in 0.7s var(--ease-standard) 0.3s both;
+    }
+
+    /* Aparece al entrar en pantalla (una sola vez) */
+    .js [data-reveal] {
+        transition:
+            opacity 0.7s var(--ease-standard) var(--reveal-delay, 0ms),
+            transform 0.7s var(--ease-standard) var(--reveal-delay, 0ms);
+    }
+
+    .js [data-reveal]:not(.is-in) {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+    }
+
+    /* Títulos que suben palabra a palabra desde una máscara */
+    .js [data-words] .w > span {
+        transition: transform 0.7s var(--ease-standard) calc(var(--i) * 50ms + var(--reveal-delay, 0ms));
+    }
+
+    .js [data-words]:not(.is-in) .w > span {
+        transform: translate3d(0, 110%, 0);
+    }
+
+    /* Frase que se enciende con el scroll: la opacidad de cada palabra la pone el JS */
+    .js [data-scroll-text] .st-w {
+        opacity: var(--o, 0.14);
+    }
+
+    /* Palabra rotativa del hero */
+    .js .rotator > span {
+        transform: translate3d(0, 105%, 0);
+        transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+
+    .js .rotator > span.is-active {
+        transform: none;
+    }
+
+    .js .rotator > span.is-leaving {
+        transform: translate3d(0, -105%, 0);
     }
 
     /* Transición entre páginas (View Transitions) */
     ::view-transition-old(root),
     ::view-transition-new(root) {
         animation-duration: 0.45s;
-        animation-timing-function: var(--ease-out-expo);
+        animation-timing-function: var(--ease-standard);
     }
 
     ::view-transition-group(*) {
         animation-duration: 0.6s;
-        animation-timing-function: var(--ease-out-expo);
+        animation-timing-function: var(--ease-standard);
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .scene__orb {
-        animation: none;
-    }
+/* Sin animación (o sin JS) solo se ve la primera palabra del titular */
+.rotator > span:not(:first-child) {
+    visibility: hidden;
+}
 
-    html {
-        scroll-behavior: auto;
+@media (prefers-reduced-motion: no-preference) {
+    .js .rotator > span:not(:first-child) {
+        visibility: visible;
     }
+}
+
+/* Palabras de los títulos animados */
+[data-words] .w {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    vertical-align: top;
+}
+
+[data-words] .w > span {
+    display: inline-block;
 }
 
 /* ------------------------------------------------------------------ */
-/* Header, volver arriba y barra de lectura                            */
+/* Barra de lectura de los casos                                       */
 /* ------------------------------------------------------------------ */
-#site-header {
-    transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease;
-}
-
-#site-header.header-hidden {
-    transform: translateY(-140%);
-    opacity: 0;
-}
-
-#back-to-top {
-    transform: translateY(20px) scale(0.9);
-    opacity: 0;
-    transition: transform 0.4s var(--ease-spring), opacity 0.2s ease;
-    pointer-events: none;
-}
-
-#back-to-top.show {
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
-}
-
 #reading-progress {
     position: fixed;
     top: 0;
@@ -305,7 +300,7 @@ body {
     width: 100%;
     transform-origin: left;
     transform: scaleX(0);
-    background: linear-gradient(90deg, var(--color-royal-500), #38bdf8);
+    background: var(--color-brand);
     pointer-events: none;
 }
 
@@ -320,7 +315,7 @@ body {
     .faq-item::details-content {
         height: 0;
         overflow: clip;
-        transition: height 0.4s var(--ease-out-expo), content-visibility 0.4s allow-discrete;
+        transition: height 0.4s var(--ease-standard), content-visibility 0.4s allow-discrete;
     }
 
     .faq-item[open]::details-content {
@@ -334,7 +329,6 @@ body {
 @layer components {
     .rich-text {
         max-width: 70ch;
-        line-height: 1.75;
     }
 
     .rich-text > * + * {
@@ -351,22 +345,23 @@ body {
     }
 
     .rich-text li::marker {
-        color: var(--accent);
+        color: var(--color-subtle);
     }
 
     .rich-text strong {
-        color: var(--fg);
-        font-weight: 700;
+        color: var(--color-fg);
+        font-weight: 600;
     }
 
     .rich-text a {
-        color: var(--accent);
+        color: var(--color-brand-text);
         text-decoration: underline;
-        text-underline-offset: 3px;
+        text-decoration-color: var(--color-royal-200);
+        text-underline-offset: 5px;
         text-decoration-thickness: 1px;
     }
 
     .rich-text a:hover {
-        text-decoration-thickness: 2px;
+        text-decoration-color: currentColor;
     }
 }

@@ -1,6 +1,6 @@
 ---
-// Marco "glass" común para todas las imágenes y vídeos de proyectos,
-// para que se vean de la misma familia aunque vengan de fuentes distintas.
+// Marco común para las imágenes y vídeos de los casos: borde fino y esquinas
+// redondeadas, para que se vean de la misma familia aunque vengan de fuentes distintas.
 interface Props {
   class?: string;
   innerClass?: string;
@@ -9,8 +9,6 @@ interface Props {
 const { class: className, innerClass } = Astro.props;
 ---
 
-<div class:list={["glass rounded-[1.75rem] p-1.5 md:p-2", className]}>
-  <div class:list={["overflow-hidden rounded-[1.35rem] bg-royal-950/50", innerClass]}>
-    <slot />
-  </div>
+<div class:list={["overflow-hidden rounded-media border border-line bg-surface md:rounded-media-lg", className, innerClass]}>
+  <slot />
 </div>

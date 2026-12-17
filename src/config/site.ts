@@ -12,10 +12,15 @@ export const site = {
   bookingUrl: "",
 };
 
-// Empresas con las que he trabajado. `logo` es un SVG en public/logos/ que se
+// Empresas con las que he trabajado. `logo` es un SVG o PNG transparente en public/logos/ que se
 // pinta en un solo color para adaptarse al tema; sin logo se muestra el nombre.
-export const clients: { name: string; url: string; logo?: string; ratio?: number }[] = [
-  { name: "Eccocar", url: "https://eccocar.com", logo: "/logos/eccocar.svg", ratio: 1249 / 403 },
-  { name: "Atix Digital", url: "https://atixdigital.com/es/", logo: "/logos/atix.svg", ratio: 127 / 49 },
+// Sin `url`, el nombre se muestra sin enlace. Los archivos van recortados a su
+// contenido, sin márgenes: `ratio` es su ancho/alto real. Todos los logos ocupan
+// una superficie parecida (Clients.astro); `optical` corrige a ojo los que se ven
+// más pesados (<1) o más ligeros (>1) por el grosor de su trazo.
+export const clients: { name: string; url?: string; logo?: string; ratio?: number; optical?: number }[] = [
+  { name: "SITIS", url: "https://sitis.com.co/", logo: "/logos/sitis.png", ratio: 708 / 122, optical: 0.97 },
+  { name: "Eccocar", url: "https://eccocar.com", logo: "/logos/eccocar.svg", ratio: 1192 / 304 },
+  { name: "Atix Digital", url: "https://atixdigital.com/es/", logo: "/logos/atix.svg", ratio: 120 / 49 },
   { name: "Reval", url: "https://www.reval.com.co/" },
 ];

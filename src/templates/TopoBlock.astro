@@ -1,0 +1,18 @@
+---
+// Fondo de curvas de nivel: bajo el cursor se levanta una colina que dobla las
+// curvas y las tiñe del color de marca; un clic lanza una onda (src/scripts/topo.ts).
+// Envuelve el hero y las secciones que lo siguen.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div data-topo class:list={["relative isolate", className]}>
+  <canvas
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_85%,transparent)]"
+  ></canvas>
+  <slot />
+</div>

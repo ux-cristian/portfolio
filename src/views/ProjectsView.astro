@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../templates/Layout.astro";
+import Section from "../templates/Section.astro";
+import Header from "../components/organisms/Header.astro";
+import Footer from "../components/organisms/Footer.astro";
+import SectionHeading from "../components/molecules/SectionHeading.astro";
+import RevealWords from "../components/atoms/RevealWords.astro";
+import Tag from "../components/atoms/Tag.astro";
+import Icon from "../components/atoms/Icon.astro";
+import { getProjects } from "../lib/projects";
+import { localizePath, useTranslations, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = t.projectsPage;
+// Aquí salen todos los casos, también los que no están en la portada
+const projects = await getProjects(lang, { all: true });
+---
+
+<Layout lang={lang} title={p.title} description={p.description}>
+  <Header lang={lang} />
+  <main id="main" tabindex="-1" class="outline-none">
+    <header class="gutter pt-20 pb-12 md:pt-36 md:pb-16">
+      <div class="mx-auto flex max-w-page flex-col items-start gap-6">
+        <RevealWords as="h1" text={p.heading} class="text-hero max-w-headline text-balance text-fg" />
+        <p data-animate style="--reveal-delay: 200ms" class="text-lead max-w-measure text-pretty text-muted">{p.lead}</p>
+      </div>
+    </header>
+
+    <Section class="pt-0 md:pt-0">
+      <div class="flex flex-col gap-12">
+        <SectionHeading title={p.listTitle} />
+        <ul class="grid gap-x-6 gap-y-14 md:grid-cols-2">
+          {projects.map((project, i) => {
+            const { title, category, description, cover, client, status, results } = project.data;
+            const highlight = results?.find((result) => result.metric);
+            return (
+              <li data-reveal style={`--reveal-delay: ${(i % 2) * 100}ms`}>
+                <a href={localizePath(`/project/${project.slug}/`, lang)} class="group flex flex-col gap-5">
+                  <div
+                    class="relative aspect-[16/10] overflow-hidden rounded-media border border-line bg-surface md:rounded-media-lg"
+                    transition:name={`cover-${project.slug}`}
+                  >
+                    <Image
+                      src={cover}
+                      alt={`${t.projects.coverAlt} ${title}`}
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 768px) 540px, 100vw"
+                      class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <p class="flex flex-wrap items-center gap-2 text-caption text-subtle">
+                      {category} · {client}
+                      {status && <Tag variant="brand">{t.projects.inProgress}</Tag>}
+                    </p>
+                    <h2 class="text-h3 text-balance text-fg transition-colors group-hover:text-brand-text">{title}</h2>
+                    <p class="text-body-2 text-pretty text-muted">{description}</p>
+                    {highlight && (
+                      <p class="mt-1 text-body-2 text-pretty text-muted">
+                        <span class="mr-1.5 font-display text-xl font-bold whitespace-nowrap text-brand">{highlight.metric}</span>
+                        {highlight.description.replace(/\*\*/g, "")}
+                      </p>
+                    )}
+                    <span class="mt-2 inline-flex items-center gap-2 text-body-2 font-medium text-fg underline decoration-line decoration-1 underline-offset-6 transition-colors group-hover:text-brand-text group-hover:decoration-brand-text">
+                      {t.projects.view}
+                      <Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </Section>
+  </main>
+  <Footer lang={lang} />
+</Layout>

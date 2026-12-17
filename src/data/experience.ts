@@ -12,7 +12,7 @@ export const experience: {
 }[] = [
   {
     company: "SITIS",
-    url: "",
+    url: "https://sitis.com.co/",
     title: { es: "Analista funcional", en: "Functional Analyst" },
     start: { es: "Oct 2025", en: "Oct 2025" },
     end: { es: "Oct 2026", en: "Oct 2026" },

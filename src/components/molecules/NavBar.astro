@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Button from "../atoms/Button.astro";
-import ThemeToggle from "../atoms/ThemeToggle.astro";
-import Logo from "../atoms/Logo.astro";
+import avatar from "../../assets/cristian_photo.jpg";
 import { localizePath, stripLang, useTranslations, type Lang } from "../../i18n";
+import { site } from "../../config/site";
 
 interface Props {
   lang: Lang;
@@ -13,74 +14,96 @@ const t = useTranslations(lang);
 const home = localizePath("/", lang);
 const otherLang: Lang = lang === "es" ? "en" : "es";
 const switchHref = localizePath(stripLang(Astro.url.pathname), otherLang);
+// "Hablemos" baja al bloque de contacto del footer, que está en todas las páginas
+const ctaHref = site.bookingUrl || "#contact";
 
+const current = stripLang(Astro.url.pathname);
 const links = [
-  { href: `${home}#services`, label: t.nav.services },
-  { href: `${home}#projects`, label: t.nav.projects },
-  { href: `${home}#process`, label: t.nav.process },
-  { href: `${home}#about`, label: t.nav.about },
-];
+  { path: "/services/", label: t.nav.services },
+  { path: "/projects/", label: t.nav.projects },
+  { path: "/about/", label: t.nav.about },
+].map(({ path, label }) => ({
+  href: localizePath(path, lang),
+  label,
+  // Un caso de estudio cuenta como sección "Casos"
+  active: current.startsWith(path) || (path === "/projects/" && current.startsWith("/project/")),
+}));
+
+const itemClass =
+  "relative block rounded-control px-4 py-2 text-body-2 text-muted transition-colors hover:bg-surface hover:text-fg";
 ---
 
 <nav
   id="main-nav"
   aria-label={t.a11y.mainNav}
-  class="group relative isolate flex h-16 items-center justify-between gap-4 pr-2 pl-5 md:pl-6"
+  class="group pointer-events-auto relative flex items-center gap-1 rounded-media border border-line bg-white/90 p-1.5 shadow-nav backdrop-blur-md"
 >
-  <!-- Fondo glass en una capa aparte: así el menú móvil (hermano, no hijo) también puede difuminar -->
-  <div class="glass-strong absolute inset-0 -z-10 rounded-full transition-[background,box-shadow] duration-500" aria-hidden="true"></div>
-
-  <a href={home} aria-label={t.a11y.home} class="text-fg transition-opacity hover:opacity-80">
-    <Logo />
+  <!-- Avatar con saludo al pasar el cursor -->
+  <a href={home} aria-label={t.a11y.home} class="group/avatar relative shrink-0 rounded-control p-1 transition-colors hover:bg-surface">
+    <Image src={avatar} alt="" width={64} height={64} class="size-8 rounded-full object-cover" />
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1 rounded-control bg-fg px-2.5 py-1.5 text-caption whitespace-nowrap text-white opacity-0 transition-[opacity,translate] duration-200 group-hover/avatar:translate-y-0 group-hover/avatar:opacity-100 group-focus-visible/avatar:translate-y-0 group-focus-visible/avatar:opacity-100"
+    >
+      {t.nav.greeting}
+      <span class="absolute top-full left-1/2 -translate-x-1/2 border-x-6 border-t-6 border-x-transparent border-t-fg"></span>
+    </span>
   </a>
 
-  <ul
-    id="main-menu"
-    class="flex transition-all duration-300
-      max-lg:glass-strong max-lg:invisible max-lg:absolute max-lg:inset-x-0 max-lg:top-[calc(100%+0.75rem)] max-lg:flex-col max-lg:gap-1 max-lg:rounded-3xl max-lg:p-3 max-lg:opacity-0 max-lg:translate-y-2
-      max-lg:group-data-open:visible max-lg:group-data-open:translate-y-0 max-lg:group-data-open:opacity-100"
-  >
-    {links.map(({ href, label }) => (
+  <!-- Escritorio -->
+  <ul class="hidden items-center md:flex">
+    {links.map(({ href, label, active }) => (
       <li>
-        <a href={href} class="block rounded-full px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-white/10 hover:text-fg lg:py-2">
-          {label}
-        </a>
+        <a href={href} aria-current={active ? "page" : undefined} class:list={[itemClass, active && "bg-surface text-fg"]}>{label}</a>
       </li>
     ))}
-    <li class="sm:hidden">
-      <a href={`${home}#contact`} class="block rounded-full px-4 py-3 text-sm font-semibold text-accent">{t.nav.cta}</a>
+    <li>
+      <a
+        href={switchHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        aria-label={t.nav.switchLangLabel}
+        title={t.nav.switchLangLabel}
+        class:list={[itemClass, "px-3 uppercase"]}
+      >
+        {otherLang}
+      </a>
     </li>
   </ul>
 
-  <div class="flex items-center gap-1">
-    <a
-      href={switchHref}
-      hreflang={otherLang}
-      lang={otherLang}
-      aria-label={t.nav.switchLangLabel}
-      title={t.nav.switchLangLabel}
-      class="flex h-10 items-center rounded-full px-3 text-xs font-bold tracking-wider text-muted uppercase transition-colors hover:bg-white/10 hover:text-fg"
-    >
-      {otherLang}
-    </a>
-    <ThemeToggle label={t.a11y.toggleTheme} />
-    <div class="ml-1 hidden sm:block">
-      <Button href={`${home}#contact`}>{t.nav.cta}</Button>
-    </div>
-    <button
-      id="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="main-menu"
-      aria-label={t.a11y.openMenu}
-      data-label-open={t.a11y.openMenu}
-      data-label-close={t.a11y.closeMenu}
-      class="flex size-10 flex-col items-center justify-center gap-1.5 rounded-full transition-colors hover:bg-white/10 lg:hidden
-        group-data-open:[&>span:nth-child(1)]:translate-y-[4px] group-data-open:[&>span:nth-child(1)]:rotate-45
-        group-data-open:[&>span:nth-child(2)]:-translate-y-[4px] group-data-open:[&>span:nth-child(2)]:-rotate-45"
-    >
-      <span class="block h-0.5 w-5 rounded-full bg-fg transition-transform duration-300"></span>
-      <span class="block h-0.5 w-5 rounded-full bg-fg transition-transform duration-300"></span>
-    </button>
+  <!-- Móvil -->
+  <button
+    id="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    data-label-open={t.a11y.openMenu}
+    data-label-close={t.a11y.closeMenu}
+    class="rounded-control px-3 py-2 text-body-2 text-fg transition-colors hover:bg-surface md:hidden"
+  >
+    {t.a11y.openMenuShort}
+  </button>
+
+  <span aria-hidden="true" class="mx-1 h-6 w-px bg-line"></span>
+
+  <Button href={ctaHref} size="compact" target={site.bookingUrl ? "_blank" : undefined}>{t.nav.cta}</Button>
+
+  <!-- Panel del menú móvil: se abre hacia arriba -->
+  <div
+    id="mobile-menu"
+    class="invisible absolute inset-x-0 bottom-full mb-3 translate-y-2 rounded-panel border border-line bg-white p-2 opacity-0 shadow-panel transition-all duration-300 ease-standard group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100 md:hidden"
+  >
+    <ul class="flex flex-col">
+      {links.map(({ href, label, active }) => (
+        <li>
+          <a href={href} aria-current={active ? "page" : undefined} class:list={[itemClass, "py-3 text-fg", active && "bg-surface"]}>{label}</a>
+        </li>
+      ))}
+      <li class="mt-1 border-t border-line pt-1">
+        <a href={switchHref} hreflang={otherLang} lang={otherLang} class:list={[itemClass, "py-3"]}>
+          {t.nav.switchLang}
+        </a>
+      </li>
+    </ul>
   </div>
 </nav>

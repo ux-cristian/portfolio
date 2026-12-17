@@ -1,35 +1,66 @@
 ---
 import Layout from "../templates/Layout.astro";
+import Section from "../templates/Section.astro";
+import TopoBlock from "../templates/TopoBlock.astro";
 import Header from "../components/organisms/Header.astro";
 import Hero from "../components/organisms/Hero.astro";
 import Clients from "../components/organisms/Clients.astro";
-import Services from "../components/organisms/Services.astro";
-import Projects from "../components/organisms/Projects.astro";
-import Process from "../components/organisms/Process.astro";
-import About from "../components/organisms/About.astro";
-import Faq from "../components/organisms/Faq.astro";
-import Contact from "../components/organisms/Contact.astro";
+import ProjectStack from "../components/organisms/ProjectStack.astro";
+import Bio from "../components/organisms/Bio.astro";
 import Footer from "../components/organisms/Footer.astro";
-import type { Lang } from "../i18n";
+import SectionHeading from "../components/molecules/SectionHeading.astro";
+import ScrollText from "../components/molecules/ScrollText.astro";
+import ServiceRow from "../components/molecules/ServiceRow.astro";
+import TextLink from "../components/atoms/TextLink.astro";
+import { getProjects } from "../lib/projects";
+import { localizePath, useTranslations, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
 ---
 
 <Layout lang={lang}>
   <Header lang={lang} />
-  <main id="main">
-    <Hero lang={lang} />
-    <Clients lang={lang} />
-    <Services lang={lang} />
-    <Projects lang={lang} />
-    <Process lang={lang} />
-    <About lang={lang} />
-    <Faq lang={lang} />
-    <Contact lang={lang} />
+  <main id="main" tabindex="-1" class="outline-none">
+    <!-- Cuadrícula interactiva detrás del hero, los clientes y la frase -->
+    <TopoBlock>
+      <Hero lang={lang} />
+      <Clients lang={lang} />
+      <Section>
+        <ScrollText text={t.statement} class="text-h1 max-w-headline text-balance text-fg" />
+      </Section>
+    </TopoBlock>
+
+    <Section class="pt-0 md:pt-0">
+      <div class="flex flex-col gap-12 md:gap-16">
+        <SectionHeading title={t.home.servicesTitle}>
+          <TextLink slot="action" href={localizePath("/services/", lang)}>{t.home.servicesLink}</TextLink>
+        </SectionHeading>
+        <ul class="border-t border-line">
+          {t.services.items.map((service, i) => (
+            <li data-reveal class="border-b border-line" style={`--reveal-delay: ${i * 80}ms`}>
+              <ServiceRow service={service} index={i} total={t.services.items.length} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+
+    <Section class="pt-0 md:pt-0">
+      <div class="flex flex-col gap-12 md:gap-16">
+        <SectionHeading title={t.home.projectsTitle}>
+          <TextLink slot="action" href={localizePath("/projects/", lang)}>{t.home.projectsLink}</TextLink>
+        </SectionHeading>
+        <ProjectStack projects={projects} lang={lang} />
+      </div>
+    </Section>
+
+    <Bio lang={lang} />
   </main>
   <Footer lang={lang} />
 </Layout>

@@ -1,0 +1,15 @@
+---
+// Párrafo que se "enciende" palabra a palabra al hacer scroll (src/scripts/motion.ts)
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const words = text.split(" ");
+---
+
+<p data-scroll-text class={className}>
+  <span class="sr-only">{text}</span>
+  {words.map((word) => <span class="st-w" aria-hidden="true">{word} </span>)}
+</p>

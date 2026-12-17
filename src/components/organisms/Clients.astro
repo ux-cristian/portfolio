@@ -1,43 +1,47 @@
 ---
-import Container from "../../templates/Container.astro";
 import { clients } from "../../config/site";
 import { useTranslations, type Lang } from "../../i18n";
 
 interface Props {
   lang: Lang;
+  title?: string;
 }
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const { title = t.clients.title } = Astro.props;
+
+// Igualación óptica: con la misma altura, un logo muy ancho pesa mucho más que uno
+// compacto. Dando a todos la misma superficie, la altura es AREA / √ratio.
+const AREA = 3.4; // rem; con ratio 4 da un alto de 1.7rem
+const logoHeight = (ratio = 4, optical = 1) => (AREA / Math.sqrt(ratio)) * optical;
 ---
 
-<section aria-labelledby="clients-title" class="py-10">
-  <Container>
-    <div data-reveal class="glass flex flex-col items-center gap-6 rounded-[2rem] px-6 py-7 md:flex-row md:justify-between md:px-10">
-      <h2 id="clients-title" class="text-center text-sm font-medium text-subtle md:max-w-52 md:text-left">{t.clients.title}</h2>
-      <ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-        {clients.map(({ name, url, logo, ratio }) => (
-          <li>
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block text-muted opacity-80 transition-all duration-300 hover:text-fg hover:opacity-100"
-            >
-              {logo ? (
-                <span
-                  role="img"
-                  aria-label={name}
-                  class="block h-8 bg-current md:h-9"
-                  style={`aspect-ratio: ${ratio}; mask: url(${logo}) center / contain no-repeat; -webkit-mask: url(${logo}) center / contain no-repeat;`}
-                />
-              ) : (
-                <span class="block text-2xl font-extrabold tracking-[0.2em] uppercase">{name}</span>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </Container>
+<section aria-labelledby="clients-title" class="gutter border-y border-line bg-white py-14 md:py-20" data-reveal>
+  <h2 id="clients-title" class="text-label mb-10 text-center text-subtle md:mb-12">{title}</h2>
+  <ul class="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-14 gap-y-10 md:gap-x-24">
+    {clients.map(({ name, url, logo, ratio, optical }) => {
+      const Tag = url ? "a" : "span";
+      const linkProps = url ? { href: url, target: "_blank", rel: "noopener noreferrer" } : {};
+      return (
+      <li>
+        <Tag
+          {...linkProps}
+          class:list={["block text-fg", url && "transition-transform duration-300 ease-standard hover:scale-115 focus-visible:scale-115 motion-reduce:transition-none"]}
+        >
+          {logo ? (
+            <span
+              role="img"
+              aria-label={name}
+              class="block h-(--logo-h) bg-current md:h-[calc(var(--logo-h)*1.15)]"
+              style={`--logo-h: ${logoHeight(ratio, optical).toFixed(3)}rem; aspect-ratio: ${ratio}; mask: url(${logo}) center / contain no-repeat; -webkit-mask: url(${logo}) center / contain no-repeat;`}
+            />
+          ) : (
+            <span class="font-display text-[1.6rem] font-bold tracking-[0.2em] uppercase md:text-[1.8rem]">{name}</span>
+          )}
+        </Tag>
+      </li>
+      );
+    })}
+  </ul>
 </section>

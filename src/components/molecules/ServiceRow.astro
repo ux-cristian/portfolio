@@ -1,0 +1,47 @@
+---
+// Fila de servicio de la portada: lista editorial numerada que enlaza a su detalle en /services
+import Icon from "../atoms/Icon.astro";
+import { localizePath, useTranslations, type Lang } from "../../i18n";
+
+type Service = ReturnType<typeof useTranslations>["services"]["items"][number];
+
+interface Props {
+  service: Service;
+  index: number;
+  total: number;
+  lang: Lang;
+}
+
+const { service, index, total, lang } = Astro.props;
+const t = useTranslations(lang);
+const href = localizePath(`/services/#${service.id}`, lang);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<a
+  href={href}
+  class="group relative isolate grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-4 py-8 before:absolute before:-inset-x-4 before:inset-y-0 before:-z-10 before:scale-y-90 before:rounded-panel before:bg-surface before:opacity-0 before:transition-[opacity,transform] before:duration-500 before:ease-standard hover:before:scale-y-100 hover:before:opacity-100 motion-reduce:before:transition-none md:py-10 lg:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:gap-x-10 lg:before:-inset-x-6 xl:before:-inset-x-8"
+>
+  <span class="text-caption font-mono text-subtle lg:pt-4" aria-hidden="true">
+    {pad(index + 1)} / {pad(total)}
+  </span>
+
+  <h3 class="col-start-1 font-display text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance text-fg transition-colors duration-300 group-hover:text-brand-text lg:col-start-2">
+    {service.title}
+  </h3>
+
+  <div class="col-span-2 flex flex-col gap-3 lg:col-span-1 lg:col-start-3">
+    <p class="text-body-2 text-pretty text-muted">{service.description}</p>
+    <p class="text-caption text-subtle">
+      {service.phases.map(({ name }) => name).join(" · ")}
+    </p>
+  </div>
+
+  <span
+    class="col-start-2 row-start-2 flex size-12 items-center justify-center rounded-full border border-line text-fg transition-all duration-500 ease-standard group-hover:-rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white motion-reduce:transition-none lg:col-start-4 lg:row-start-1 lg:size-14 lg:self-center"
+    aria-hidden="true"
+  >
+    <Icon name="arrow-right" class="size-5" />
+  </span>
+  <span class="sr-only">{t.home.serviceCardLink}</span>
+</a>

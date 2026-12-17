@@ -3,17 +3,17 @@ import { Image, getImage } from "astro:assets";
 
 import Layout from "../templates/Layout.astro";
 import Section from "../templates/Section.astro";
+import Container from "../templates/Container.astro";
 import Header from "../components/organisms/Header.astro";
-import Contact from "../components/organisms/Contact.astro";
 import Footer from "../components/organisms/Footer.astro";
 import Project from "../components/molecules/Project.astro";
 import ProcessStep from "../components/molecules/ProcessStep.astro";
 import SectionHeading from "../components/molecules/SectionHeading.astro";
-import MediaFrame from "../components/molecules/MediaFrame.astro";
 import RichText from "../components/atoms/RichText.astro";
 import ReadingProgress from "../components/atoms/ReadingProgress.astro";
-import Tag from "../components/atoms/Tag.astro";
-import Icon, { type IconName } from "../components/atoms/Icon.astro";
+import TextLink from "../components/atoms/TextLink.astro";
+import Icon from "../components/atoms/Icon.astro";
+import RevealWords from "../components/atoms/RevealWords.astro";
 
 import type { Project as ProjectEntry } from "../lib/projects";
 import { localizePath, useTranslations, type Lang } from "../i18n";
@@ -27,22 +27,25 @@ interface Props {
 const { lang, project, otherProjects } = Astro.props;
 const t = useTranslations(lang);
 const { data } = project;
+const projectsHref = localizePath("/projects/", lang);
 
 const ogImage = await getImage({ src: data.cover, width: 1200, format: "jpg" });
 
-const meta: { icon: IconName; label: string; value: string }[] = [
-  { icon: "client", label: t.project.client, value: data.client },
-  { icon: "calendar", label: t.project.date, value: data.date },
-  { icon: "system", label: t.project.category, value: data.category },
-  ...(data.team ? [{ icon: "client" as IconName, label: t.project.team, value: data.team }] : []),
-  ...(data.tools ? [{ icon: "product" as IconName, label: t.project.tools, value: data.tools }] : []),
-  ...(data.status ? [{ icon: "sparkle" as IconName, label: t.project.status, value: data.status }] : []),
+const meta: { label: string; value: string }[] = [
+  { label: t.project.client, value: data.client },
+  { label: t.project.category, value: data.category },
+  { label: t.project.date, value: data.date },
+  ...(data.team ? [{ label: t.project.team, value: data.team }] : []),
+  ...(data.tools ? [{ label: t.project.tools, value: data.tools }] : []),
+  ...(data.status ? [{ label: t.project.status, value: data.status }] : []),
 ];
+const metaCols = meta.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-4";
 
+// Reto y rol en gris; la solución, en azul
 const summary = [
-  { title: t.project.challenge, content: data.challenge },
-  { title: t.project.role, content: data.role },
-  { title: t.project.solution, content: data.solution },
+  { title: t.project.challenge, content: data.challenge, featured: false },
+  { title: t.project.role, content: data.role, featured: false },
+  { title: t.project.solution, content: data.solution, featured: true },
 ];
 ---
 
@@ -57,134 +60,150 @@ const summary = [
   <ReadingProgress />
   <Header lang={lang} />
 
-  <main id="main">
-    <!-- Cabecera del caso -->
-    <Section spacing="compact" class="pt-10 md:pt-16">
-      <div class="flex flex-col gap-10">
-        <div data-animate class="flex max-w-4xl flex-col items-start gap-6">
+  <main id="main" tabindex="-1" class="outline-none">
+    <article>
+      <!-- Cabecera del caso -->
+      <header class="pt-16 pb-12 md:pt-28 md:pb-16">
+        <Container class="flex flex-col items-start gap-6">
           <a
-            href={`${localizePath("/", lang)}#projects`}
-            class="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-fg"
+            data-animate
+            href={projectsHref}
+            class="inline-flex items-center gap-2 text-body-2 text-muted transition-colors hover:text-fg"
           >
             <Icon name="arrow-left" class="size-4" />
             {t.project.back}
           </a>
-          <Tag variant="accent">{data.category}</Tag>
-          <h1 class="text-4xl font-extrabold tracking-tight text-balance md:text-6xl md:leading-[1.04]">
-            <span class="text-gradient">{data.title}</span>
-          </h1>
-          <p class="max-w-3xl text-lg text-pretty text-muted md:text-xl">{data.description}</p>
+          <p data-animate style="--reveal-delay: 40ms" class="text-label text-subtle">{data.category}</p>
+          <RevealWords as="h1" text={data.title} delay={80} class="text-hero text-balance text-fg" />
+          <p data-animate style="--reveal-delay: 120ms" class="text-lead max-w-article text-pretty text-muted">{data.description}</p>
+        </Container>
+      </header>
+
+      <Container>
+        <div
+          data-animate
+          style="--reveal-delay: 160ms"
+          class="relative aspect-[16/9] overflow-hidden rounded-media border border-line bg-surface md:rounded-media-lg"
+          transition:name={`cover-${project.slug}`}
+        >
+          <Image
+            src={data.cover}
+            alt={`${t.projects.coverAlt} ${data.title}`}
+            widths={[800, 1600, 2400]}
+            sizes="(min-width: 1104px) 1104px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="absolute inset-0 size-full object-cover"
+          />
         </div>
 
-        <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {meta.map(({ icon, label, value }) => (
-            <div class="glass flex items-center gap-4 rounded-2xl px-5 py-4">
-              <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-royal-500/15 text-accent">
-                <Icon name={icon} class="size-5" />
-              </span>
-              <div class="flex flex-col">
-                <dt class="text-xs font-semibold tracking-wide text-subtle uppercase">{label}</dt>
-                <dd class="font-semibold">{value}</dd>
+        <!-- Ficha del proyecto + contexto -->
+        <div class="mt-6 overflow-hidden rounded-card border border-line md:mt-8">
+          <dl class:list={["-mt-px -ml-px grid grid-cols-1 sm:grid-cols-2", metaCols]}>
+            {meta.map(({ label, value }) => (
+              <div class="flex flex-col gap-1 border-t border-l border-line px-5 py-4 md:px-6 md:py-5">
+                <dt class="text-body-2 text-muted">{label}</dt>
+                <dd class="text-body-2 font-medium text-fg">{value}</dd>
               </div>
+            ))}
+          </dl>
+          <div class="border-t border-line px-5 py-5 md:px-6 md:py-6">
+            <h2 class="text-label mb-3 text-subtle">{t.project.context}</h2>
+            <RichText content={data.context} class="text-body-2 max-w-none! text-pretty text-muted" />
+          </div>
+        </div>
+      </Container>
+
+      <!-- Reto, rol y solución -->
+      <Section spacing="compact">
+        <div class="grid gap-4 md:grid-cols-3 md:gap-6">
+          {summary.map(({ title, content, featured }) => (
+            <div
+              data-reveal
+              class:list={[
+                "flex h-full flex-col gap-3 rounded-card p-6 md:p-8",
+                featured ? "bg-brand text-white" : "bg-surface",
+              ]}
+            >
+              <h2 class:list={["text-label", featured ? "text-white" : "text-subtle"]}>{title}</h2>
+              <RichText
+                content={content}
+                class:list={[
+                  "text-body-2 text-pretty",
+                  featured ? "text-white [&_a]:text-white [&_li]:marker:text-white/70 [&_strong]:text-white" : "text-muted",
+                ]}
+              />
             </div>
           ))}
-        </dl>
-
-        <div transition:name={`cover-${project.slug}`}>
-          <MediaFrame innerClass="aspect-[16/9] md:aspect-[21/9]">
-            <Image
-              src={data.cover}
-              alt={`${t.projects.coverAlt} ${data.title}`}
-              widths={[800, 1600, 2400]}
-              sizes="(min-width: 1152px) 1100px, 100vw"
-              loading="eager"
-              fetchpriority="high"
-              class="size-full object-cover"
-            />
-          </MediaFrame>
-        </div>
-      </div>
-    </Section>
-
-    <!-- Contexto, reto, rol y solución -->
-    <Section spacing="compact">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <SectionHeading class="lg:sticky lg:top-28 lg:h-fit">{t.project.context}</SectionHeading>
-        <div class="flex flex-col gap-5">
-          <div data-reveal><RichText content={data.context} class="text-lg text-muted" /></div>
-          {summary.map(({ title, content }, i) => (
-            <article data-reveal style={`--reveal-delay: ${i * 80}ms`} class="glass flex flex-col gap-3 rounded-[1.75rem] p-6 md:p-8">
-              <h3 class="text-sm font-bold tracking-wide text-accent uppercase">{title}</h3>
-              <RichText content={content} class="text-muted md:text-lg" />
-            </article>
-          ))}
-        </div>
-      </div>
-    </Section>
-
-    {data.results && data.results.length > 0 && (
-      <Section>
-        <div class="flex flex-col gap-12">
-          <SectionHeading>{t.project.results}</SectionHeading>
-          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {data.results.map((result, i) => (
-              <li data-reveal style={`--reveal-delay: ${i * 80}ms`} class="glass-strong flex flex-col gap-3 rounded-[1.75rem] p-6">
-                {result.metric && <span class="text-3xl font-extrabold tracking-tight text-accent md:text-4xl">{result.metric}</span>}
-                <RichText content={result.description} class="text-sm leading-relaxed! text-muted" />
-              </li>
-            ))}
-          </ul>
         </div>
       </Section>
-    )}
 
-    <Section>
-      <div class="flex flex-col gap-12 md:gap-16">
-        <SectionHeading>{t.project.process}</SectionHeading>
-        <div class="flex flex-col gap-16 md:gap-24">
-          {data.process.length === 0 && <p class="text-muted">{t.project.empty}</p>}
-          {data.process.map((step, index) => <ProcessStep step={step} index={index} />)}
+      {data.results && data.results.length > 0 && (
+        <Section class="pt-0 md:pt-0">
+          <div class="flex flex-col gap-12">
+            <SectionHeading title={t.project.results} />
+            <div class="overflow-hidden border-y border-line">
+              <ul class="-mt-px -ml-px grid sm:grid-cols-2 lg:grid-cols-4">
+                {data.results.map((result) => (
+                  <li data-reveal class="flex flex-col gap-3 border-t border-l border-line px-1 py-8 sm:px-6">
+                    {result.metric && <span class="text-h1 break-words text-fg">{result.metric}</span>}
+                    <RichText content={result.description} class="text-body-2 text-pretty text-muted" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      <Section class="pt-0 md:pt-0">
+        <div class="flex flex-col gap-12 md:gap-16">
+          <SectionHeading title={t.project.process} />
+          <div class="flex flex-col gap-20 md:gap-32">
+            {data.process.length === 0 && <p class="text-muted">{t.project.empty}</p>}
+            {data.process.map((step, index) => <ProcessStep step={step} index={index} />)}
+          </div>
         </div>
-      </div>
-    </Section>
+      </Section>
 
-    {data.nextSteps && data.nextSteps.length > 0 && (
-      <Section>
-        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionHeading class="lg:sticky lg:top-28 lg:h-fit">{t.project.nextSteps}</SectionHeading>
-          <ol class="flex flex-col gap-3">
-            {data.nextSteps.map((step, index) => (
-              <li data-reveal class="glass flex gap-5 rounded-[1.5rem] p-5 md:p-6">
-                <span class="font-mono text-sm text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <RichText content={step} class="text-muted md:text-lg" />
+      {data.nextSteps && data.nextSteps.length > 0 && (
+        <Section class="pt-0 md:pt-0">
+          <div class="grid gap-8 md:grid-cols-[1fr_1.3fr] md:gap-16">
+            <RevealWords text={t.project.nextSteps} class="text-h2 text-balance text-fg md:sticky md:top-8 md:self-start" />
+            <ol class="flex flex-col">
+              {data.nextSteps.map((step, index) => (
+                <li data-reveal class="flex gap-5 border-t border-line py-4 first:border-t-0 first:pt-0">
+                  <span class="pt-0.5 font-mono text-caption text-subtle" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <RichText content={step} class="text-body-2 text-pretty text-muted" />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Section>
+      )}
+
+      <Section class="pt-0 md:pt-0">
+        <div class="grid gap-8 md:grid-cols-[1fr_1.3fr] md:gap-16">
+          <RevealWords text={t.project.learnings} class="text-h2 text-balance text-fg md:sticky md:top-8 md:self-start" />
+          <ol class="flex flex-col">
+            {data.learnings.map((learning, index) => (
+              <li data-reveal class="flex gap-5 border-t border-line py-4 first:border-t-0 first:pt-0">
+                <span class="pt-0.5 font-mono text-caption text-subtle" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <RichText content={learning} class="text-body-2 text-pretty text-muted" />
               </li>
             ))}
           </ol>
         </div>
       </Section>
-    )}
-
-    <Section>
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <SectionHeading class="lg:sticky lg:top-28 lg:h-fit">{t.project.learnings}</SectionHeading>
-        <ol class="flex flex-col gap-3">
-          {data.learnings.map((learning, index) => (
-            <li data-reveal class="glass flex gap-5 rounded-[1.5rem] p-5 md:p-6">
-              <span class="font-mono text-sm text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <RichText content={learning} class="text-muted md:text-lg" />
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Section>
-
-    <Contact lang={lang} title={t.project.ctaTitle} lead={t.project.ctaLead} />
+    </article>
 
     {otherProjects.length > 0 && (
-      <Section>
+      <Section class="border-t border-line">
         <div class="flex flex-col gap-12">
-          <SectionHeading>{t.project.others}</SectionHeading>
-          <div class="grid gap-6 md:grid-cols-2">
+          <SectionHeading title={t.project.others}>
+            <TextLink slot="action" href={projectsHref}>{t.project.back}</TextLink>
+          </SectionHeading>
+          <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2">
             {otherProjects.map((other) => <Project project={other} lang={lang} />)}
           </div>
         </div>
@@ -192,5 +211,5 @@ const summary = [
     )}
   </main>
 
-  <Footer lang={lang} />
+  <Footer lang={lang} title={t.project.ctaTitle} lead={t.project.ctaLead} />
 </Layout>
