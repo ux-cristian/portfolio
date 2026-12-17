@@ -1,9 +1,9 @@
 // Textos de la interfaz en español. en.ts debe tener exactamente la misma forma.
 export const es = {
   meta: {
-    title: "Cristian Narváez — Diseñador UX freelance",
+    title: "Cristian Narváez — Diseñador UX e Ingeniero de Sistemas",
     description:
-      "Diseño UX freelance para startups y equipos de producto: auditorías de usabilidad, diseño y rediseño de producto, sistemas de diseño y prototipos listos para desarrollo.",
+      "Diseño apps y webs claras para procesos que no lo son: entiendo tu operación, la diseño en Figma y entrego historias de usuario listas para que tu equipo la construya.",
     locale: "es_CO",
     imageAlt: "Foto de perfil de Cristian Narváez",
   },
@@ -21,7 +21,7 @@ export const es = {
 
   nav: {
     services: "Servicios",
-    projects: "Proyectos",
+    projects: "Casos",
     process: "Proceso",
     about: "Sobre mí",
     cta: "Hablemos",
@@ -31,18 +31,18 @@ export const es = {
 
   hero: {
     badge: "Disponible para proyectos freelance",
-    title: "Diseño productos digitales que tus usuarios entienden y tu equipo puede construir.",
+    title: "Diseño apps claras para procesos que no lo son.",
     lead:
-      "Soy Cristian, Diseñador UX e Ingeniero de Sistemas. Ayudo a startups y equipos de producto a convertir flujos confusos en experiencias claras, con diseños documentados y listos para desarrollo.",
+      "Soy Cristian, Ingeniero de Sistemas y diseñador UX. Entiendo tu proceso, lo diseño en Figma y te entrego las historias de usuario para que tu equipo lo construya sin adivinar.",
     primaryCta: "Hablemos de tu proyecto",
-    secondaryCta: "Ver casos de estudio",
+    secondaryCta: "Ver casos",
     role: "Diseñador UX · Ingeniero de Sistemas",
     photoAlt: "Foto de Cristian Narváez",
-    chips: ["Investigación", "Sistemas de diseño", "Listo para desarrollo"],
+    chips: ["Procesos claros", "Historias de usuario", "Listo para desarrollo"],
     stats: [
-      { value: "+2 años", label: "diseñando producto" },
-      { value: "3", label: "empresas de producto" },
-      { value: "3", label: "casos de estudio documentados" },
+      { value: "+3 años", label: "entre diseño UX y análisis funcional" },
+      { value: "1 app", label: "propia publicada en Google Play" },
+      { value: "4", label: "empresas de producto y software" },
     ],
   },
 
@@ -52,47 +52,43 @@ export const es = {
 
   services: {
     eyebrow: "Servicios",
-    title: "Cómo puedo ayudarte",
+    title: "Tres formas de trabajar conmigo",
     lead:
-      "Diseño con proceso: investigo antes de dibujar, valido antes de entregar y documento para que desarrollo no tenga que adivinar.",
+      "Investigo antes de dibujar, valido antes de entregar y documento para que desarrollo no tenga que adivinar. Cada proyecto empieza con una conversación y una propuesta de alcance y tiempos.",
     items: [
       {
-        icon: "audit",
-        title: "Auditoría UX",
-        description:
-          "Reviso tu producto con heurísticas de usabilidad y datos de uso para encontrar los puntos de fricción que te cuestan usuarios, y los priorizo por impacto.",
-        deliverables: ["Informe priorizado", "Mejoras rápidas", "Hoja de ruta"],
-      },
-      {
         icon: "product",
-        title: "Diseño y rediseño de producto",
+        title: "Diseño tu app o tu web",
         description:
-          "De la investigación al prototipo: entiendo a tus usuarios, defino los flujos, diseño la interfaz y la valido antes de que llegue a código.",
-        deliverables: ["Flujos", "Wireframes", "UI", "Prototipo"],
-      },
-      {
-        icon: "system",
-        title: "Sistemas de diseño",
-        description:
-          "Componentes, tokens y documentación en Figma para que tu producto sea consistente y escale a nuevas pantallas, marcas o temas sin rehacer trabajo.",
-        deliverables: ["Tokens", "Componentes", "Documentación"],
+          "De la idea o el proceso en papel a un prototipo validado: entiendo a tus usuarios y tu operación, defino los flujos y diseño la interfaz pantalla por pantalla.",
+        deliverables: ["Descubrimiento · 1 semana", "Flujos y wireframes · 1 a 2 semanas", "UI y prototipo · 2 a 4 semanas", "Entrega con historias de usuario"],
       },
       {
         icon: "handoff",
-        title: "Handoff a desarrollo",
+        title: "Ordeno tus requerimientos",
         description:
-          "Como Ingeniero de Sistemas hablo el idioma de tu equipo técnico: archivos ordenados, especificaciones claras y acompañamiento durante la implementación.",
-        deliverables: ["Especificaciones", "Autolayout", "Acompañamiento"],
+          "Si tu equipo ya va a desarrollar pero nadie tiene claro qué construir, entrevisto a quienes usan el proceso y lo convierto en historias de usuario con criterios de aceptación.",
+        deliverables: ["Entrevistas · 1 semana", "Historias de usuario · 1 a 3 semanas", "Acompañamiento a desarrollo"],
+      },
+      {
+        icon: "audit",
+        title: "Reviso tu app",
+        description:
+          "Reviso tu producto con heurísticas de usabilidad, priorizo lo que más les cuesta a tus usuarios y rediseño los flujos más críticos.",
+        deliverables: ["Revisión heurística · 1 semana", "Informe priorizado", "Rediseño de 3 a 5 flujos · 1 a 2 semanas"],
       },
     ],
+    extrasTitle: "También puedo sumar",
+    extras: ["UI Kit y tokens en Figma", "Prototipo funcional o landing con Astro y Tailwind"],
   },
 
   projects: {
     eyebrow: "Casos de estudio",
-    title: "Problemas reales, decisiones con criterio",
-    lead: "Así abordo un proyecto de principio a fin: el contexto, el proceso, los resultados y lo que aprendí.",
+    title: "Procesos reales, apps que se usan",
+    lead: "Cómo abordo un proyecto de principio a fin: el contexto, las decisiones que tomé, lo que salió y lo que aprendí.",
     view: "Ver caso de estudio",
     coverAlt: "Portada del proyecto",
+    inProgress: "En curso",
   },
 
   process: {
@@ -125,23 +121,24 @@ export const es = {
 
   about: {
     eyebrow: "Sobre mí",
-    title: "Diseñador con mentalidad de ingeniero",
+    title: "Hola, soy Cristian. Ingeniero que diseña.",
     paragraphs: [
-      "Soy Ingeniero de Sistemas y llevo más de dos años diseñando productos digitales: plataformas de movilidad, aplicaciones para la entrega de subsidios y software de extracción de datos con inteligencia artificial.",
-      "Esa doble formación es mi diferencial: entiendo las restricciones técnicas desde el primer boceto, así que lo que diseño se puede construir y tu equipo recibe archivos que no tiene que interpretar.",
+      "Soy Ingeniero de Sistemas de la Universidad del Cauca y llevo más de tres años entre el diseño UX y el análisis funcional: plataformas de movilidad, aplicaciones para la entrega de subsidios, software de extracción de datos con inteligencia artificial y envíos de información a ERP en el sector salud.",
+      "Esa mezcla es mi diferencial: entiendo el proceso de negocio, lo diseño en Figma y lo dejo escrito en historias de usuario que un desarrollador puede tomar sin interpretar. Con un compañero diseñé y publicamos Tasty, nuestra propia app para restaurantes.",
       "Me considero un eterno aprendiz: leo, escucho podcasts y converso con curiosidad genuina. Así aprendí a tocar la guitarra, y así sigo aprendiendo a diseñar.",
     ],
     photoAlt: "Retrato de Cristian Narváez",
     skillsTitle: "Habilidades",
     skills: [
-      "Design thinking",
       "Investigación de usuarios",
       "Flujos de usuario",
       "Wireframes",
       "Prototipado",
+      "Historias de usuario",
+      "Criterios de aceptación",
       "Sistemas de diseño",
-      "UI Kits",
       "Figma",
+      "Notion",
       "Scrum",
     ],
     experienceTitle: "Trayectoria",
@@ -162,7 +159,7 @@ export const es = {
       },
       {
         q: "¿Qué recibo al final?",
-        a: "Un archivo de Figma organizado, con componentes, prototipo interactivo y la documentación que tu equipo necesita para implementarlo. Si el proyecto incluye investigación, también los hallazgos y la priorización.",
+        a: "Un archivo de Figma organizado, con componentes y prototipo interactivo, y las historias de usuario con criterios de aceptación que tu equipo necesita para implementarlo. Si el proyecto incluye investigación, también los hallazgos y la priorización.",
       },
       {
         q: "¿Puedes trabajar con mi equipo de desarrollo?",
@@ -170,7 +167,7 @@ export const es = {
       },
       {
         q: "¿Qué herramientas usas?",
-        a: "Figma para diseño, prototipos y sistemas de diseño; FigJam y Notion para investigación y documentación; Hotjar para analizar el comportamiento real de los usuarios.",
+        a: "Figma para diseño, prototipos y sistemas de diseño; FigJam y Notion para investigación, historias de usuario y documentación; Hotjar para analizar el comportamiento real de los usuarios.",
       },
     ],
   },
@@ -201,6 +198,10 @@ export const es = {
     process: "Proceso",
     results: "Resultados",
     learnings: "Aprendizajes",
+    status: "Estado",
+    nextSteps: "Próximos pasos",
+    team: "Equipo",
+    tools: "Herramientas",
     others: "Otros casos de estudio",
     empty: "No hay procesos disponibles para este proyecto.",
     ctaTitle: "¿Quieres resultados así en tu producto?",

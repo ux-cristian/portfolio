@@ -24,7 +24,16 @@ const [featured, ...rest] = await getProjects(lang);
           <Project project={featured} lang={lang} featured />
         </div>
       )}
-      {rest.map((project) => <Project project={project} lang={lang} />)}
+      {rest.map((project, i) =>
+        // Si la lista queda impar, el último caso ocupa las dos columnas
+        rest.length % 2 === 1 && i === rest.length - 1 ? (
+          <div class="md:col-span-2">
+            <Project project={project} lang={lang} featured />
+          </div>
+        ) : (
+          <Project project={project} lang={lang} />
+        ),
+      )}
     </div>
   </div>
 </Section>

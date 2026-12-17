@@ -49,6 +49,14 @@ const projects = defineCollection({
         )
         .optional(),
       learnings: z.array(z.string()),
+      // Opcionales. `status` marca un proyecto en curso (p. ej. "En validación con el cliente")
+      // y `nextSteps` muestra la sección "Próximos pasos".
+      status: z.string().optional(),
+      nextSteps: z.array(z.string()).optional(),
+      team: z.string().optional(),
+      tools: z.string().optional(),
+      // false: el caso sigue publicado en su URL pero no aparece en la portada ni en "Otros casos".
+      listed: z.boolean().default(true),
     });
   },
 });

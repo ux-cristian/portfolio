@@ -3,9 +3,9 @@ import type { Dictionary } from "./es";
 // English UI copy. Must have exactly the same shape as es.ts.
 export const en: Dictionary = {
   meta: {
-    title: "Cristian Narváez — Freelance UX Designer",
+    title: "Cristian Narváez — UX Designer and Systems Engineer",
     description:
-      "Freelance UX design for startups and product teams: usability audits, product design and redesign, design systems and developer-ready prototypes.",
+      "I design clear apps and websites for processes that aren't: I learn how your operation works, design it in Figma and hand over user stories your team can build from.",
     locale: "en_US",
     imageAlt: "Profile photo of Cristian Narváez",
   },
@@ -33,18 +33,18 @@ export const en: Dictionary = {
 
   hero: {
     badge: "Available for freelance projects",
-    title: "I design digital products your users understand and your team can build.",
+    title: "I design clear apps for processes that aren't.",
     lead:
-      "I'm Cristian, a UX Designer and Systems Engineer. I help startups and product teams turn confusing flows into clear experiences, with documented, developer-ready designs.",
+      "I'm Cristian, a Systems Engineer and UX designer. I learn your process, design it in Figma and hand over the user stories so your team can build it without guessing.",
     primaryCta: "Let's talk about your project",
-    secondaryCta: "See case studies",
+    secondaryCta: "See my work",
     role: "UX Designer · Systems Engineer",
     photoAlt: "Photo of Cristian Narváez",
-    chips: ["Research", "Design systems", "Developer-ready"],
+    chips: ["Clear processes", "User stories", "Developer-ready"],
     stats: [
-      { value: "2+ years", label: "designing products" },
-      { value: "3", label: "product companies" },
-      { value: "3", label: "documented case studies" },
+      { value: "3+ years", label: "across UX design and functional analysis" },
+      { value: "1 app", label: "of my own live on Google Play" },
+      { value: "4", label: "product and software companies" },
     ],
   },
 
@@ -54,47 +54,43 @@ export const en: Dictionary = {
 
   services: {
     eyebrow: "Services",
-    title: "How I can help",
+    title: "Three ways to work with me",
     lead:
-      "Design with a process: I research before I sketch, validate before I deliver, and document so developers never have to guess.",
+      "I research before I draw, validate before I deliver and document so developers don't have to guess. Every project starts with a conversation and a proposal with scope and timing.",
     items: [
       {
-        icon: "audit",
-        title: "UX audit",
-        description:
-          "I review your product with usability heuristics and usage data to find the friction points that are costing you users, and prioritize them by impact.",
-        deliverables: ["Prioritized report", "Quick wins", "Roadmap"],
-      },
-      {
         icon: "product",
-        title: "Product design & redesign",
+        title: "I design your app or website",
         description:
-          "From research to prototype: I understand your users, define the flows, design the interface and validate it before it reaches code.",
-        deliverables: ["Flows", "Wireframes", "UI", "Prototype"],
-      },
-      {
-        icon: "system",
-        title: "Design systems",
-        description:
-          "Components, tokens and documentation in Figma so your product stays consistent and scales to new screens, brands or themes without redoing work.",
-        deliverables: ["Tokens", "Components", "Documentation"],
+          "From an idea or a paper-based process to a validated prototype: I learn about your users and your operation, define the flows and design the interface screen by screen.",
+        deliverables: ["Discovery · 1 week", "Flows and wireframes · 1–2 weeks", "UI and prototype · 2–4 weeks", "Handoff with user stories"],
       },
       {
         icon: "handoff",
-        title: "Developer handoff",
+        title: "I sort out your requirements",
         description:
-          "As a Systems Engineer I speak your tech team's language: tidy files, clear specs and support throughout implementation.",
-        deliverables: ["Specs", "Auto layout", "Support"],
+          "If your team is ready to build but nobody is sure what, I interview the people who run the process and turn it into user stories with acceptance criteria.",
+        deliverables: ["Interviews · 1 week", "User stories · 1–3 weeks", "Support during development"],
+      },
+      {
+        icon: "audit",
+        title: "I review your app",
+        description:
+          "I review your product against usability heuristics, prioritize what costs your users the most and redesign the most critical flows.",
+        deliverables: ["Heuristic review · 1 week", "Prioritized report", "Redesign of 3–5 flows · 1–2 weeks"],
       },
     ],
+    extrasTitle: "I can also add",
+    extras: ["Figma UI kit and tokens", "Working prototype or landing page with Astro and Tailwind"],
   },
 
   projects: {
     eyebrow: "Case studies",
-    title: "Real problems, thoughtful decisions",
-    lead: "How I approach a project end to end: the context, the process, the results and what I learned.",
+    title: "Real processes, apps people use",
+    lead: "How I approach a project end to end: the context, the decisions I made, what came out of it and what I learned.",
     view: "View case study",
-    coverAlt: "Cover of the project",
+    coverAlt: "Project cover",
+    inProgress: "In progress",
   },
 
   process: {
@@ -126,24 +122,25 @@ export const en: Dictionary = {
   },
 
   about: {
-    eyebrow: "About me",
-    title: "A designer with an engineer's mindset",
+    eyebrow: "About",
+    title: "Hi, I'm Cristian. An engineer who designs.",
     paragraphs: [
-      "I'm a Systems Engineer with more than two years of experience designing digital products: mobility platforms, apps for distributing subsidies and AI-powered data extraction software.",
-      "That dual background is what sets me apart: I understand technical constraints from the very first sketch, so what I design can actually be built and your team gets files they don't have to interpret.",
-      "I consider myself a lifelong learner: I read, listen to podcasts and talk to people with genuine curiosity. That's how I learned to play the guitar, and how I keep learning to design.",
+      "I'm a Systems Engineer from Universidad del Cauca with more than three years across UX design and functional analysis: mobility platforms, apps for distributing subsidies, AI data-extraction software and ERP data submissions in the health sector.",
+      "That mix is what sets me apart: I understand the business process, design it in Figma and write it down as user stories a developer can pick up without interpreting. With a partner, I designed and launched Tasty, our own app for restaurants.",
+      "I see myself as a lifelong learner: I read, listen to podcasts and talk to people with genuine curiosity. That's how I learned to play the guitar, and how I keep learning to design.",
     ],
     photoAlt: "Portrait of Cristian Narváez",
     skillsTitle: "Skills",
     skills: [
-      "Design thinking",
       "User research",
       "User flows",
       "Wireframes",
       "Prototyping",
+      "User stories",
+      "Acceptance criteria",
       "Design systems",
-      "UI kits",
       "Figma",
+      "Notion",
       "Scrum",
     ],
     experienceTitle: "Experience",
@@ -164,7 +161,7 @@ export const en: Dictionary = {
       },
       {
         q: "What do I get at the end?",
-        a: "An organized Figma file with components, an interactive prototype and the documentation your team needs to build it. If the project includes research, you also get the findings and the prioritization.",
+        a: "An organized Figma file with components and an interactive prototype, plus the user stories with acceptance criteria your team needs to build it. If the project includes research, you also get the findings and the prioritization.",
       },
       {
         q: "Can you work with my development team?",
@@ -172,7 +169,7 @@ export const en: Dictionary = {
       },
       {
         q: "Which tools do you use?",
-        a: "Figma for design, prototypes and design systems; FigJam and Notion for research and documentation; Hotjar to analyze real user behavior.",
+        a: "Figma for design, prototypes and design systems; FigJam and Notion for research, user stories and documentation; Hotjar to analyze real user behavior.",
       },
     ],
   },
@@ -203,6 +200,10 @@ export const en: Dictionary = {
     process: "Process",
     results: "Results",
     learnings: "Learnings",
+    status: "Status",
+    nextSteps: "Next steps",
+    team: "Team",
+    tools: "Tools",
     others: "More case studies",
     empty: "No process steps available for this project.",
     ctaTitle: "Want results like these for your product?",

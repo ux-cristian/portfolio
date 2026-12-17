@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: Sistema de tokens multimarca
 category: Sistemas de diseño
 description: Convertí un producto marca blanca lento de personalizar en un sistema de tokens en Figma. Ahora, lanzar una nueva marca es cambiar una colección de variables, no rehacer un archivo.

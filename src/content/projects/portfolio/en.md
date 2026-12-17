@@ -1,5 +1,6 @@
 ---
-order: 3
+order: 5
+listed: false
 title: My portfolio as a product
 category: UX design & web development
 description: I treated my own portfolio as a real product. I measured it with Hotjar, put it through a UX community critique and redesigned it with Design Thinking based on that data.

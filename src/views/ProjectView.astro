@@ -34,6 +34,9 @@ const meta: { icon: IconName; label: string; value: string }[] = [
   { icon: "client", label: t.project.client, value: data.client },
   { icon: "calendar", label: t.project.date, value: data.date },
   { icon: "system", label: t.project.category, value: data.category },
+  ...(data.team ? [{ icon: "client" as IconName, label: t.project.team, value: data.team }] : []),
+  ...(data.tools ? [{ icon: "product" as IconName, label: t.project.tools, value: data.tools }] : []),
+  ...(data.status ? [{ icon: "sparkle" as IconName, label: t.project.status, value: data.status }] : []),
 ];
 
 const summary = [
@@ -73,7 +76,7 @@ const summary = [
           <p class="max-w-3xl text-lg text-pretty text-muted md:text-xl">{data.description}</p>
         </div>
 
-        <dl class="grid gap-3 sm:grid-cols-3">
+        <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {meta.map(({ icon, label, value }) => (
             <div class="glass flex items-center gap-4 rounded-2xl px-5 py-4">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-royal-500/15 text-accent">
@@ -144,6 +147,22 @@ const summary = [
         </div>
       </div>
     </Section>
+
+    {data.nextSteps && data.nextSteps.length > 0 && (
+      <Section>
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading class="lg:sticky lg:top-28 lg:h-fit">{t.project.nextSteps}</SectionHeading>
+          <ol class="flex flex-col gap-3">
+            {data.nextSteps.map((step, index) => (
+              <li data-reveal class="glass flex gap-5 rounded-[1.5rem] p-5 md:p-6">
+                <span class="font-mono text-sm text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <RichText content={step} class="text-muted md:text-lg" />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+    )}
 
     <Section>
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">

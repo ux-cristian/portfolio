@@ -28,7 +28,7 @@ const links = [
   class="group relative isolate flex h-16 items-center justify-between gap-4 pr-2 pl-5 md:pl-6"
 >
   <!-- Fondo glass en una capa aparte: así el menú móvil (hermano, no hijo) también puede difuminar -->
-  <div class="glass absolute inset-0 -z-10 rounded-full transition-[background,box-shadow] duration-500 group-data-scrolled/header:glass-strong" aria-hidden="true"></div>
+  <div class="glass-strong absolute inset-0 -z-10 rounded-full transition-[background,box-shadow] duration-500" aria-hidden="true"></div>
 
   <a href={home} aria-label={t.a11y.home} class="text-fg transition-opacity hover:opacity-80">
     <Logo />

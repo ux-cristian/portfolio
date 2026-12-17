@@ -11,6 +11,17 @@ export const experience: {
   description: Localized;
 }[] = [
   {
+    company: "SITIS",
+    url: "",
+    title: { es: "Analista funcional", en: "Functional Analyst" },
+    start: { es: "Oct 2025", en: "Oct 2025" },
+    end: { es: "Oct 2026", en: "Oct 2026" },
+    description: {
+      es: "En software para el sector salud documenté funcionalidades como historias de usuario con criterios de aceptación, diseñé sus prototipos de interfaz y probé los envíos de información a ERP (facturas, copagos y cuentas de cobro).",
+      en: "Working on health-sector software, I documented features as user stories with acceptance criteria, designed their UI prototypes and tested data submissions to the ERP (invoices, copayments and billing statements).",
+    },
+  },
+  {
     company: "Eccocar",
     url: "https://eccocar.com",
     title: { es: "Diseñador UX/UI", en: "UX/UI Designer" },

@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 4
 title: Rediseño UX de SEIZ
 category: Auditoría y rediseño UX
 description: Identifiqué y prioricé los puntos de fricción de una plataforma de extracción de datos con IA y rediseñé sus flujos críticos junto al equipo de desarrollo.

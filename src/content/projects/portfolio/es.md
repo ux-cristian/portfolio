@@ -1,5 +1,6 @@
 ---
-order: 3
+order: 5
+listed: false
 title: Mi portafolio como producto
 category: Diseño UX y desarrollo web
 description: Traté mi propio portafolio como un producto real. Lo medí con Hotjar, lo sometí a la crítica de una comunidad UX y lo rediseñé con Design Thinking a partir de esos datos.

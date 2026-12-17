@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 4
 title: SEIZ UX redesign
 category: UX audit & redesign
 description: I identified and prioritized the friction points of an AI-powered data extraction platform and redesigned its critical flows together with the development team.

@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: Multi-brand token system
 category: Design systems
 description: I turned a white-label product that was slow to customize into a token system in Figma. Launching a new brand now means switching a variable collection, not rebuilding a file.
